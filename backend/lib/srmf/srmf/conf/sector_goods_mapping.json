@@ -1,0 +1,11 @@
+{
+  "textiles": ["Cotton", "Garments", "Textiles", "Thread/Yarn", "Silk Fabric", "Silk Thread", "Leather", "Embellished Textiles", "Jute (textiles)", "Textiles (hand-woven)"],
+  "agriculture": ["Cattle", "Coffee", "Cocoa", "Fish", "Rice", "Sugarcane", "Tobacco", "Tea", "Rubber", "Bananas", "Beans (green beans)", "Cashews", "Corn", "Peanuts", "Potatoes", "Shrimp", "Vanilla", "Wheat", "Cotton", "Coconuts", "Manioc/Cassava", "Sesame", "Sunflowers", "Sweet Potatoes", "Tomatoes", "Onions"],
+  "electronics": ["Electronics", "Gold", "Tin", "Cobalt Ore (heterogenite)", "Tantalum Ore (coltan)", "Tungsten Ore (wolframite)", "Lithium", "Polysilicon", "Metallurgical Grade Silicon"],
+  "mining": ["Coal", "Cobalt Ore (heterogenite)", "Diamonds", "Gold", "Iron", "Tin", "Tantalum Ore (coltan)", "Tungsten Ore (wolframite)", "Zinc", "Mica", "Copper Ore", "Lead", "Manganese", "Nickel", "Emeralds", "Gems", "Jade", "Rubies", "Sapphires", "Silver"],
+  "construction": ["Bricks", "Granite", "Sand", "Timber", "Stones", "Cement", "Gravel (crushed stones)", "Sandstone", "Stones (limestone)", "Stones (pumice)", "Granite (crushed)", "Bricks (clay)", "Lumber", "Teak"],
+  "food_processing": ["Fish", "Shrimp", "Cocoa", "Coffee", "Sugarcane", "Rice", "Meat", "Poultry", "Dried Fish", "Lobsters", "Shellfish", "Squid", "Nile Perch (fish)", "Tilapia (fish)", "Dairy Products", "Baked Goods", "Tomato Products", "Sugar Beets"],
+  "automotive": ["Rubber", "Tin", "Gold", "Aluminum", "Iron", "Lead", "Nickel", "Zinc"],
+  "chemicals": ["Rubber", "Coal", "Polyvinyl Chloride", "Caustic Soda"],
+  "forestry": ["Timber", "Charcoal", "Rubber", "Bamboo", "Teak", "Lumber"]
+}

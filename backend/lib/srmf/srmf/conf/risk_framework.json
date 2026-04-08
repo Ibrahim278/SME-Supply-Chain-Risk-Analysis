@@ -1,0 +1,285 @@
+{
+  "version": "1.0.0",
+  "description": "SRMF Risk Framework configuration — editable via future dashboard",
+
+  "traffic_light": {
+    "green":  { "min": 0,  "max": 33, "label": "Lower risk" },
+    "amber":  { "min": 34, "max": 66, "label": "Medium risk" },
+    "red":    { "min": 67, "max": 100, "label": "Higher risk" }
+  },
+
+  "themes": {
+    "T1": {
+      "name": "Identity & Ownership",
+      "weight": 0.05,
+      "description": "Entity verification, beneficial ownership transparency, PEP screening, shell structures",
+      "mitigating_cap": false,
+      "mitigating_cap_algorithm": null,
+      "indicators": [
+        { "id": "T1_NO_REGISTRY",     "description": "Entity not found in national registry",           "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 25 } },
+        { "id": "T1_NO_BO",           "description": "Beneficial owner(s) not disclosed",               "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 30 } },
+        { "id": "T1_PEP_HIT",         "description": "PEP hit on owner/director",                      "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 20 } },
+        { "id": "T1_INTERPOL",        "description": "INTERPOL Red Notice on owner/director",           "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 30 } },
+        { "id": "T1_SHELL",           "description": "Nominee/shell structure detected",                "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "fixed", "points": 25 } },
+        { "id": "T1_NO_LEI",          "description": "Missing LEI where one is expected",               "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 15 } },
+        { "id": "T1_NAME_ONLY",       "description": "No registry ID found (name-only resolution)",    "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 10 } },
+        { "id": "T1_CLEAR",           "description": "All clear (registered, BO disclosed, no PEPs)",   "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 10] } }
+      ],
+      "data_sources": ["gleif", "companies_house", "inpi", "opencorporates", "scraped_registries", "opensanctions", "interpol", "web_evidence", "web"]
+    },
+
+    "T2": {
+      "name": "Sanctions & Watchlists",
+      "weight": 0.25,
+      "description": "OFAC, UN, EU, UK, BIS, MDB debarment, SAM exclusions; fuzzy + exact matching",
+      "mitigating_cap": false,
+      "mitigating_cap_algorithm": null,
+      "indicators": [
+        { "id": "T2_EXACT_MATCH",     "description": "Exact match on any sanctions list",               "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 100 } },
+        { "id": "T2_FUZZY_HIGH",      "description": "Fuzzy/high-confidence match (score >= 80)",       "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 30 } },
+        { "id": "T2_BIS",             "description": "Match on BIS denied-persons / entity list",       "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 30 } },
+        { "id": "T2_MDB",             "description": "MDB debarment (World Bank, ADB, etc.)",           "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 30 } },
+        { "id": "T2_FUZZY_PARTIAL",   "description": "Fuzzy/partial name match (needs review)",         "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 10 } },
+        { "id": "T2_PARENT_SANCT",    "description": "Parent or related entity sanctioned",             "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 15 } },
+        { "id": "T2_CLEAR",           "description": "All lists clear",                                 "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 5] } }
+      ],
+      "data_sources": ["opensanctions", "ofac_xml", "un_xml", "eu_xml", "uk_xml", "worldbank_debarred", "interpol", "web_evidence", "web"]
+    },
+
+    "T3": {
+      "name": "Labour & Human Rights",
+      "weight": 0.20,
+      "description": "DOL ILAB lists, TIP tier, UFLPA/CBP WRO, forced/child labour allegations, grievance channels, modern slavery statements",
+      "mitigating_cap": true,
+      "mitigating_cap_algorithm": "hard_floor",
+      "indicators": [
+        { "id": "T3_UFLPA",           "description": "UFLPA Entity List or CBP WRO link",              "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "fixed", "points": 40 } },
+        { "id": "T3_ILAB_HIT",        "description": "DOL ILAB country+goods hit",                      "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [20, 40] }, "scoring_guidance": "20: single good matched, no forced labor flag. 30: multiple goods or forced labor flag. 40: multiple goods with both child and forced labor flags." },
+        { "id": "T3_TIP",             "description": "TIP tier (graduated: T1=0, T2=5, T2WL=10, T3=20, Special=25)", "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "ordinal", "points_range": [0, 25], "ordinal_map": {"Tier 1": 0, "Tier 2": 5, "Tier 2 Watch List": 10, "Tier 3": 20, "Special Case": 25} }, "raw_data_key": "tip_tier" },
+        { "id": "T3_ALLEGATION",      "description": "Credible forced/child labour allegation (<=24m) not already captured by T3_UFLPA. If T3_UFLPA fired, only score independent allegations unrelated to the UFLPA listing — assign 0 if the allegations are the same underlying facts.", "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [30, 50] }, "scoring_guidance": "0: allegations duplicate an already-fired T3_UFLPA. 30: single independent allegation from tier 3-4 source. 40: multiple independent allegations or single from tier 1-2. 50: multiple independent corroborated from reputable sources." },
+        { "id": "T3_MITIGATING",      "description": "Has policy + supplier code + grievance channel",  "evaluation": "judgemental",   "is_mitigating": true,  "scoring": { "type": "range", "points_range": [-15, -5] }, "scoring_guidance": "-5: partial policy only. -10: policy + code but no grievance. -15: full suite (policy + code + grievance)." },
+        { "id": "T3_CLEAR",           "description": "None of the above",                               "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 10] } }
+      ],
+      "data_sources": ["ilab", "uflpa", "tip", "modern_slavery_uk", "modern_slavery_au", "modern_slavery_ca", "web_evidence", "web"]
+    },
+
+    "T4": {
+      "name": "Environment",
+      "weight": 0.10,
+      "description": "Sector base risk, environmental permits, incidents, EPI overlay",
+      "mitigating_cap": false,
+      "mitigating_cap_algorithm": null,
+      "indicators": [
+        { "id": "T4_SECTOR_BASE",     "description": "High-risk sector base (textiles, mining, ag)",    "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [10, 25] }, "scoring_guidance": "10: low-risk sector (services, tech). 15: moderate (food, construction). 20: high (textiles, agriculture). 25: very high (mining, extractives)." },
+        { "id": "T4_INCIDENT",        "description": "Credible environmental incident (<=24m)",         "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [25, 50] }, "scoring_guidance": "25: minor incident, no injuries. 35: significant contamination. 50: deaths or serious widespread harm." },
+        { "id": "T4_PERMITS",         "description": "Environmental permits unverified",                "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "fixed", "points": 10 } },
+        { "id": "T4_LOW_EPI",         "description": "Low EPI score for operating region",              "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [5, 15] }, "interpretation_key": "epi", "raw_data_key": "epi_score" },
+        { "id": "T4_CLEAR",           "description": "Clean record + permits on file",                  "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 10] } }
+      ],
+      "data_sources": ["epi", "sector_plugins", "web_evidence", "web"]
+    },
+
+    "T5": {
+      "name": "Governance & Corruption",
+      "weight": 0.15,
+      "description": "CPI, WGI Rule-of-Law, corruption allegations, adverse media",
+      "mitigating_cap": false,
+      "mitigating_cap_algorithm": null,
+      "indicators": [
+        { "id": "T5_CPI_INVERT",      "description": "CPI inversion (100 - CPI)",                      "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 25] }, "interpretation_key": "cpi", "raw_data_key": "cpi_score" },
+        { "id": "T5_WGI_LOW",         "description": "WGI governance composite (average of 6 indicators: CC, GE, PV, RL, RQ, VA)", "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 10] }, "interpretation_key": "wgi", "raw_data_key": "wgi_avg" },
+        { "id": "T5_CORRUPTION",      "description": "Corruption allegation / adverse media (<=36m)",   "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [20, 40] }, "scoring_guidance": "20: single allegation, older or unverified. 30: multiple allegations or recent. 40: corroborated from reputable sources." },
+        { "id": "T5_CLEAR",           "description": "No adverse findings",                             "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 5] } }
+      ],
+      "data_sources": ["cpi", "worldbank_esg", "web_evidence", "web"]
+    },
+
+    "T6": {
+      "name": "Country & Sector Context",
+      "weight": 0.15,
+      "description": "CPI country corruption context, DOL commodity-country risk, ITUC rights index, Global Slavery Index, WB child labor rate",
+      "mitigating_cap": false,
+      "mitigating_cap_algorithm": null,
+      "indicators": [
+        { "id": "T6_CPI",             "description": "CPI country corruption context (CPI only — WGI governance is in T5_WGI_LOW)", "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 20] }, "interpretation_key": "cpi", "raw_data_key": "cpi_score" },
+        { "id": "T6_ILAB_PAIR",       "description": "DOL commodity-country risk pairing",              "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 20] }, "scoring_guidance": "0: no commodity-country match. 10: partial match (country only). 15: commodity match, single good. 20: multiple goods matched." },
+        { "id": "T6_ITUC",            "description": "ITUC rights index (graduated: 1-3=0, 4=10, 5=15, 5+=20)", "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "ordinal", "points_range": [0, 20], "ordinal_map": {"1": 0, "2": 0, "3": 0, "4": 10, "5": 15, "5+": 20} }, "raw_data_key": "ituc_rating" },
+        { "id": "T6_GSI",             "description": "GSI high modern-slavery prevalence",              "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [10, 20] }, "interpretation_key": "gsi", "raw_data_key": "gsi_prevalence" },
+        { "id": "T6_CHILD_LABOR",     "description": "WB child labor rate (SL.TLF.0714.ZS)",            "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "continuous", "points_range": [0, 10], "scale": [0, 100], "direction": "higher_worse", "normalization": "linear" }, "raw_data_key": "child_labor_rate" },
+        { "id": "T6_LOW_RISK",        "description": "Low contextual risk",                             "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 5] } }
+      ],
+      "data_sources": ["cpi", "worldbank_esg", "ilab", "ituc", "gsi"]
+    },
+
+    "T7": {
+      "name": "Disclosure & Transparency",
+      "weight": 0.10,
+      "description": "Policy presence, supplier code, grievance mechanism, modern slavery statement, audit/certification history",
+      "mitigating_cap": false,
+      "mitigating_cap_algorithm": null,
+      "indicators": [
+        { "id": "T7_NO_POLICY",       "description": "No public policy or supplier code",               "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "fixed", "points": 20 }, "scoring_guidance": "20: no public policy or supplier code found." },
+        { "id": "T7_NO_STATEMENT",    "description": "No modern slavery / due-diligence statement",     "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "fixed", "points": 15 }, "scoring_guidance": "15: no modern slavery or due-diligence statement found." },
+        { "id": "T7_NO_GRIEVANCE",    "description": "No grievance mechanism evidence",                 "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "fixed", "points": 15 }, "scoring_guidance": "15: no grievance mechanism evidence found." },
+        { "id": "T7_NO_AUDIT",        "description": "No audit / certification history",                "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "fixed", "points": 10 }, "scoring_guidance": "10: no audit or certification history found." },
+        { "id": "T7_NO_SECTOR_CERT",  "description": "Expected sector certifications absent",           "evaluation": "judgemental",   "is_mitigating": false, "scoring": { "type": "range", "points_range": [10, 20] }, "scoring_guidance": "10: minor certifications missing (e.g., ISO only). 15: key sector certification absent (e.g., GOTS for textiles, FSC for timber). 20: all expected certifications absent for high-risk sector." },
+        { "id": "T7_FULL_DISCLOSURE", "description": "Full disclosure suite present",                   "evaluation": "deterministic", "is_mitigating": false, "scoring": { "type": "range", "points_range": [0, 10] } }
+      ],
+      "data_sources": ["sector_plugins", "modern_slavery_uk", "modern_slavery_au", "modern_slavery_ca", "web_evidence", "web"]
+    }
+  },
+
+  "confidence_grades": {
+    "A": {
+      "criteria": "6+ reputable sources including official lists; data <= 12 months old",
+      "min_tier1_2_sources": 3,
+      "triggers_feedback_loop": false
+    },
+    "B": {
+      "criteria": "3-5 sources or some gaps/older data; no major contradictions",
+      "min_tier1_2_sources": null,
+      "triggers_feedback_loop": false
+    },
+    "C": {
+      "criteria": "< 3 sources, data > 24 months old, or contradictory information",
+      "min_tier1_2_sources": null,
+      "triggers_feedback_loop": true
+    }
+  },
+
+  "red_flag_triggers": [
+    { "id": 1,  "trigger": "Sanctions or watchlist hit (entity, owner, or director)",                        "themes": ["T1", "T2"], "evaluation": "deterministic", "indicator_ids": ["T2_EXACT_MATCH", "T2_FUZZY_HIGH", "T1_PEP_HIT", "T1_INTERPOL"] },
+    { "id": 2,  "trigger": "Direct link to UFLPA Entity List or CBP WRO commodity path",                    "themes": ["T3"], "evaluation": "deterministic", "indicator_ids": ["T3_UFLPA"] },
+    { "id": 3,  "trigger": "Inclusion on any MDB debarment list",                                            "themes": ["T2"], "evaluation": "deterministic", "indicator_ids": ["T2_MDB"] },
+    { "id": 4,  "trigger": "TIP Tier-3 or Special Case country AND high-risk commodity pairing",             "themes": ["T3", "T6"], "evaluation": "judgemental" },
+    { "id": 5,  "trigger": "Credible forced-labour or child-labour allegation (recent, reputable)",          "themes": ["T3"], "evaluation": "judgemental" },
+    { "id": 6,  "trigger": "Major environmental harm (deaths, serious contamination)",                       "themes": ["T4"], "evaluation": "judgemental" },
+    { "id": 7,  "trigger": "Very low CPI (< 30) combined with corruption/bribery adverse media",            "themes": ["T5", "T6"], "evaluation": "judgemental" },
+    { "id": 8,  "trigger": "Beneficial-ownership opacity where a natural person should be declared",         "themes": ["T1"], "evaluation": "deterministic", "indicator_ids": ["T1_NO_BO"] },
+    { "id": 9,  "trigger": "Material adverse media: deaths, serious injuries, bribery (recent)",             "themes": ["T5"], "evaluation": "judgemental" },
+    { "id": 10, "trigger": "Refusal or failure to respond to follow-up due-diligence requests",              "themes": ["T7"], "evaluation": "manual" },
+    { "id": 11, "trigger": "INTERPOL Red Notice on owner, director, or beneficial owner",                    "themes": ["T1", "T2"], "evaluation": "deterministic", "indicator_ids": ["T1_INTERPOL"] }
+  ],
+
+  "feedback_loop": {
+    "trigger_condition": "confidence_grade == C"
+  },
+
+  "score_cap": 100,
+  "score_floor": 0,
+
+  "interpretation_rules": {
+    "wgi": {
+      "applies_to": ["CC.EST", "GE.EST", "PV.EST", "RL.EST", "RQ.EST", "VA.EST"],
+      "thresholds": { "low": 0.5, "medium": -0.5, "high": -2.5 },
+      "labels": { "low": "Above average governance", "medium": "Mixed governance signals", "high": "Weak governance" },
+      "red_flag_below": null,
+      "scoring_trigger": null,
+      "feeds_themes": ["T5"],
+      "indicator_ids": ["T5_WGI_LOW"],
+      "note": "All 6 WGI indicators averaged as governance composite for T5_WGI_LOW",
+      "scale": [-2.5, 2.5]
+    },
+    "cpi": {
+      "applies_to": null,
+      "thresholds": { "low": 60, "medium": 30, "high": 0 },
+      "labels": { "low": "Low perceived corruption", "medium": "Moderate corruption concerns", "high": "High perceived corruption" },
+      "red_flag_below": 30,
+      "scoring_trigger": null,
+      "feeds_themes": ["T5", "T6"],
+      "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+      "note": null,
+      "scale": [0, 100]
+    },
+    "epi": {
+      "applies_to": null,
+      "thresholds": { "low": 60, "medium": 40, "high": 0 },
+      "labels": { "low": "Strong environmental performance", "medium": "Moderate concerns", "high": "Poor environmental performance" },
+      "red_flag_below": null,
+      "scoring_trigger": null,
+      "feeds_themes": ["T4"],
+      "indicator_ids": ["T4_LOW_EPI"],
+      "note": null,
+      "scale": [0, 100]
+    },
+    "gsi": {
+      "applies_to": null,
+      "thresholds": { "low": 2, "medium": 10, "high": 25, "severe": 50 },
+      "labels": { "low": "Low prevalence", "medium": "Moderate", "high": "High prevalence", "severe": "Systemic forced labor likely" },
+      "red_flag_below": null,
+      "scoring_trigger": null,
+      "feeds_themes": ["T6"],
+      "indicator_ids": ["T6_GSI"],
+      "note": null,
+      "scale": [0, 50]
+    },
+    "ituc": {
+      "applies_to": null,
+      "thresholds": { "1": "Irregular violations", "2": "Repeated violations", "3": "Regular violations", "4": "Systematic violations", "5": "No guarantee of rights", "5+": "Breakdown of rule of law" },
+      "labels": null,
+      "red_flag_below": null,
+      "scoring_trigger": 4,
+      "feeds_themes": ["T6"],
+      "indicator_ids": ["T6_ITUC"],
+      "note": null
+    },
+    "sanctions_match": {
+      "applies_to": null,
+      "thresholds": { "ignore": 50, "flag_for_review": 70, "evidence_review": 90, "auto_confirm": 100 },
+      "labels": null,
+      "red_flag_below": null,
+      "scoring_trigger": null,
+      "feeds_themes": ["T1", "T2"],
+      "indicator_ids": ["T2_SANCTIONS", "T2_EXACT_MATCH", "T2_FUZZY_HIGH", "T2_FUZZY_PARTIAL"],
+      "note": null
+    },
+    "child_labor_wb": {
+      "applies_to": ["SL.TLF.0714.ZS"],
+      "thresholds": { "low": 5, "medium": 15, "high": 25, "severe": 100 },
+      "labels": { "low": "Low prevalence", "medium": "Notable presence", "high": "High prevalence", "severe": "Likely systemic" },
+      "red_flag_below": null,
+      "scoring_trigger": null,
+      "feeds_themes": ["T6"],
+      "indicator_ids": ["T6_CHILD_LABOR"],
+      "note": "Country-level child labor rate from World Bank. Scored as T6_CHILD_LABOR.",
+      "scale": [0, 100]
+    },
+    "tip_tier": {
+      "applies_to": null,
+      "thresholds": null,
+      "labels": {
+        "Tier 1": "Meets minimum standards",
+        "Tier 2": "Significant effort",
+        "Tier 2 Watch List": "Insufficient progress",
+        "Tier 3": "Does not meet minimum standards",
+        "Special Case": "Special monitoring"
+      },
+      "red_flag_below": null,
+      "scoring_trigger": "Tier 3",
+      "feeds_themes": ["T3"],
+      "indicator_ids": ["T3_TIP"],
+      "note": "TIP tier from US State Department. Scored as T3_TIP via ordinal_map."
+    }
+  },
+
+  "screening_roles": {
+    "pep_indicators": ["T1_PEP_HIT"],
+    "interpol_indicators": ["T1_INTERPOL"],
+    "sanctions": {
+      "base_indicator": "T2_SANCTIONS",
+      "family_indicators": [
+        "T2_SANCTIONS",
+        "T2_EXACT_MATCH",
+        "T2_FUZZY_HIGH",
+        "T2_FUZZY_PARTIAL",
+        "T2_BIS",
+        "T2_MDB"
+      ],
+      "refinement": {
+        "exact": "T2_EXACT_MATCH",
+        "fuzzy_high": "T2_FUZZY_HIGH",
+        "fuzzy_partial": "T2_FUZZY_PARTIAL"
+      }
+    }
+  }
+}

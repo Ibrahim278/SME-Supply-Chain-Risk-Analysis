@@ -1,0 +1,21 @@
+Alembic migrations for sme2.
+
+All commands run from the backend/ directory.
+
+Setup (new database):
+    docker compose up -d postgres
+    cd backend && alembic upgrade head
+    python seed.py
+
+Setup (existing database created by the old create_all):
+    cd backend && alembic stamp head
+
+Create a new migration after model changes:
+    cd backend && alembic revision --autogenerate -m "description"
+
+Apply migrations:
+    cd backend && alembic upgrade head
+
+In Docker, set DATABASE_URL_SYNC in the environment (docker-compose
+already does this). Locally, it reads from app.config.Settings which
+loads ../.env.

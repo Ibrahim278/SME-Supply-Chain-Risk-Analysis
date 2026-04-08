@@ -1,0 +1,25 @@
+{
+    "judge_model": "openai/gpt-4.1",
+    "attention_threshold": 0.5,
+    "thresholds": {
+        "summarize": {
+            "faithfulness": 0.7,
+            "answer_relevancy": 0.5,
+            "contextual_recall": 0.5,
+            "summarization": 0.5,
+            "json_correctness": 1.0
+        },
+        "narrative": {
+            "faithfulness": 0.7,
+            "hallucination": 0.5,
+            "bias": 0.5
+        },
+        "scoring": {
+            "faithfulness": 0.7,
+            "json_correctness": 1.0
+        },
+        "agents": {
+            "tool_correctness": 0.7
+        }
+    }
+}

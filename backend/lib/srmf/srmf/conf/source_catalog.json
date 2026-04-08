@@ -1,0 +1,221 @@
+{
+  "version": "2.0.0",
+  "description": "Source catalog: trust tiers, source registry, domain trust, and operational playbooks.",
+
+  "trust_tiers": {
+    "1": { "label": "Authoritative",    "trust_level": "full",   "scoring_impact": "Used at face value",                    "entity_multiplier": 1.0 },
+    "2": { "label": "Curated",          "trust_level": "high",   "scoring_impact": "Used at face value",                    "entity_multiplier": 1.0 },
+    "3": { "label": "Structured Web",   "trust_level": "medium", "scoring_impact": "Trusted but flagged if sole source",    "entity_multiplier": 1.0 },
+    "4": { "label": "Unstructured Web",  "trust_level": "low",   "scoring_impact": "Flagged as unverified; capped scoring", "entity_multiplier": 0.5 }
+  },
+
+  "sources": {
+    "gleif":              { "kind": "domain_source",  "domain": "api.gleif.org",                   "coverage": { "type": "global" },                          "label": "GLEIF LEI Registry" },
+    "ofac_xml":           { "kind": "domain_source",  "domain": "treasury.gov",                    "coverage": { "type": "global" },                          "label": "OFAC SDN List" },
+    "un_xml":             { "kind": "domain_source",  "domain": "scsanctions.un.org",              "coverage": { "type": "global" },                          "label": "UN Security Council Sanctions" },
+    "eu_xml":             { "kind": "domain_source",  "domain": "ec.europa.eu",                    "coverage": { "type": "global" },                          "label": "EU Sanctions List" },
+    "uk_xml":             { "kind": "domain_source",  "domain": "gov.uk",                          "coverage": { "type": "global" },                          "label": "UK Sanctions List" },
+    "worldbank_debarred": { "kind": "domain_source",  "domain": "worldbank.org",                   "coverage": { "type": "global" },                          "label": "World Bank Debarred Firms" },
+    "uflpa":              { "kind": "local_snapshot",  "domain": null, "tier": 1, "upstream_domain": "cbp.gov",       "coverage": { "type": "global" },      "label": "US CBP UFLPA Entity List",   "note": "Local curated snapshot of DHS/CBP UFLPA Entity List" },
+    "companies_house":    { "kind": "domain_source",  "domain": "companieshouse.gov.uk",           "coverage": { "type": "country_codes", "countries": ["GB"] }, "label": "UK Companies House" },
+    "inpi":               { "kind": "domain_source",  "domain": "recherche-entreprises.api.gouv.fr", "coverage": { "type": "country_codes", "countries": ["FR"] }, "label": "France Recherche Entreprises (govt API)", "note": "Source ID kept as 'inpi' for backward compatibility" },
+    "opencorporates":     { "kind": "domain_source",  "domain": "opencorporates.com",              "coverage": { "type": "global" },                          "label": "OpenCorporates (140+ jurisdictions)", "note": "Two-step BrightData: scrape search page, then web search per match" },
+
+    "opensanctions":      { "kind": "aggregate",      "domain": null, "tier": 2, "upstream_domain": "opensanctions.org", "coverage": { "type": "global" },  "label": "OpenSanctions",              "note": "Self-hosted aggregator; tier reflects curated upstream data" },
+    "interpol":           { "kind": "aggregate",      "domain": null, "tier": 2, "upstream_domain": "interpol.int", "coverage": { "type": "global" },    "label": "INTERPOL Red Notices",       "note": "Accessed via OpenSanctions dataset, not a direct API" },
+
+    "worldbank_esg":      { "kind": "domain_source",  "domain": "worldbank.org",                   "coverage": { "type": "global" },                          "label": "World Bank ESG Indicators" },
+    "cpi":                { "kind": "local_snapshot",  "domain": null, "tier": 2, "upstream_domain": "transparency.org",              "coverage": { "type": "global" }, "label": "Transparency International CPI" },
+    "epi":                { "kind": "local_snapshot",  "domain": null, "tier": 2, "upstream_domain": "epi.yale.edu",                  "coverage": { "type": "global" }, "label": "Environmental Performance Index" },
+    "ilab":               { "kind": "local_snapshot",  "domain": null, "tier": 2, "upstream_domain": "dol.gov",                       "coverage": { "type": "global" }, "label": "DOL ILAB Goods List",        "note": "Pre-extracted JSON from XLSX" },
+    "tip":                { "kind": "local_snapshot",  "domain": null, "tier": 2, "upstream_domain": "state.gov",                     "coverage": { "type": "global" }, "label": "US State Dept Trafficking in Persons Report" },
+    "ituc":               { "kind": "local_snapshot",  "domain": null, "tier": 2, "upstream_domain": "globalrightsindex.org",         "coverage": { "type": "global" }, "label": "ITUC Global Rights Index" },
+    "gsi":                { "kind": "local_snapshot",  "domain": null, "tier": 2, "upstream_domain": "walkfree.org",                  "coverage": { "type": "global" }, "label": "Global Slavery Index" },
+    "country_indices":    { "kind": "local_snapshot",  "domain": null, "tier": 2,                                                    "coverage": { "type": "global" }, "label": "Combined Country Indices (EPI, ITUC, GSI, TIP)" },
+
+    "modern_slavery_uk":  { "kind": "domain_source",  "domain": "modern-slavery-statement-registry.service.gov.uk", "coverage": { "type": "country_codes", "countries": ["GB"] }, "label": "UK Modern Slavery Registry" },
+    "modern_slavery_au":  { "kind": "domain_source",  "domain": "modernslaveryregister.gov.au",    "coverage": { "type": "country_codes", "countries": ["AU"] }, "label": "Australia Modern Slavery Register" },
+    "modern_slavery_ca":  { "kind": "domain_source",  "domain": "publicsafety.gc.ca",              "coverage": { "type": "country_codes", "countries": ["CA"] }, "label": "Canada S-211 Registry",      "note": "Binary lookup via BrightData scrape; no API or bulk download" },
+    "scraped_registries": { "kind": "resolver",       "domain": null,                              "coverage": { "type": "supplier_country" },                "label": "Scraped Official Registries", "note": "Tier resolved per-finding at runtime via domain_trust" },
+
+    "web_evidence":       { "kind": "resolver",       "domain": null,                              "coverage": { "type": "global" },                          "label": "Web Evidence (enrich_evidence node)", "note": "Tier resolved per-finding at runtime via domain_trust. Retrieval method tracked in per-finding acquired_via field." },
+    "sector_plugins":     { "kind": "resolver",       "domain": null,                              "coverage": { "type": "plugin_defined" },                  "label": "Sector-Specific Plugins",    "note": "Scope and tier defined per plugin" }
+  },
+
+  "domain_trust": {
+    "description": "Domain-to-tier mapping for trust resolution. Used by domain_source entries and at runtime for resolver entries. Longest domain match wins (e.g., 'echo.epa.gov' matches before 'epa.gov').",
+    "match_rules": {
+      "normalization": "lowercase, strip www. prefix, strip trailing slashes, handle punycode",
+      "strategy": "longest-suffix-match"
+    },
+    "default_tier": 4,
+    "domains": {
+      "api.gleif.org":            { "tier": 1, "label": "GLEIF LEI Registry" },
+      "treasury.gov":             { "tier": 1, "label": "US Treasury / OFAC" },
+      "ofac.treasury.gov":        { "tier": 1, "label": "US OFAC" },
+      "sanctionssearch.ofac.treas.gov": { "tier": 1, "label": "US OFAC Search" },
+      "scsanctions.un.org":       { "tier": 1, "label": "UN Security Council Sanctions" },
+      "ec.europa.eu":             { "tier": 1, "label": "European Commission" },
+      "gov.uk":                   { "tier": 1, "label": "UK Government" },
+      "modern-slavery-statement-registry.service.gov.uk": { "tier": 1, "label": "UK Modern Slavery Registry" },
+      "adb.org":                  { "tier": 1, "label": "Asian Development Bank" },
+      "ebrd.com":                 { "tier": 1, "label": "European Bank for Reconstruction and Development" },
+      "iadb.org":                 { "tier": 1, "label": "Inter-American Development Bank" },
+      "afdb.org":                 { "tier": 1, "label": "African Development Bank" },
+      "worldbank.org":            { "tier": 1, "label": "World Bank" },
+      "state.gov":                { "tier": 1, "label": "US State Department" },
+
+      "epa.gov":                  { "tier": 2, "label": "US Environmental Protection Agency" },
+      "echo.epa.gov":             { "tier": 2, "label": "US EPA ECHO (enforcement)" },
+      "echodata.epa.gov":         { "tier": 2, "label": "EPA ECHO Data API" },
+      "osha.gov":                 { "tier": 2, "label": "US Occupational Safety and Health Administration" },
+      "hse.gov.uk":               { "tier": 2, "label": "UK Health and Safety Executive" },
+      "echa.europa.eu":           { "tier": 2, "label": "European Chemicals Agency" },
+      "cpsc.gov":                 { "tier": 2, "label": "US Consumer Product Safety Commission" },
+      "sam.gov":                  { "tier": 2, "label": "US System for Award Management" },
+      "sec.gov":                  { "tier": 2, "label": "US Securities and Exchange Commission" },
+      "efts.sec.gov":             { "tier": 2, "label": "SEC EDGAR Full-Text Search" },
+      "fca.org.uk":               { "tier": 2, "label": "UK Financial Conduct Authority" },
+      "uscourts.gov":             { "tier": 2, "label": "US Federal Courts" },
+      "judiciary.uk":             { "tier": 2, "label": "UK Courts and Tribunals" },
+      "curia.europa.eu":          { "tier": 2, "label": "Court of Justice of the EU" },
+      "recalls-rappels.canada.ca": { "tier": 2, "label": "Health Canada Recalls" },
+      "dol.gov":                  { "tier": 2, "label": "US Department of Labor" },
+      "transparency.org":         { "tier": 2, "label": "Transparency International" },
+      "opensanctions.org":        { "tier": 2, "label": "OpenSanctions" },
+      "companieshouse.gov.uk":    { "tier": 2, "label": "UK Companies House" },
+      "opencorporates.com":       { "tier": 2, "label": "OpenCorporates" },
+      "recherche-entreprises.api.gouv.fr": { "tier": 2, "label": "French Govt Enterprise API" },
+      "lima.dife.gov.bd":         { "tier": 2, "label": "Bangladesh DIFE LIMA" },
+      "epi.yale.edu":             { "tier": 2, "label": "Yale EPI" },
+      "globalrightsindex.org":    { "tier": 2, "label": "ITUC Global Rights Index" },
+      "walkfree.org":             { "tier": 2, "label": "Walk Free Foundation" },
+
+      "modernslaveryregister.gov.au": { "tier": 3, "label": "Australia Modern Slavery Register" },
+      "publicsafety.gc.ca":       { "tier": 3, "label": "Public Safety Canada" },
+      "bgmea.com.bd":             { "tier": 3, "label": "BGMEA Bangladesh" },
+      "zaubacorp.com":            { "tier": 3, "label": "Zaubacorp (India MCA mirror)" },
+      "tofler.in":                { "tier": 3, "label": "Tofler India" },
+      "rsc-bd.org":               { "tier": 3, "label": "RSC Bangladesh" },
+      "accord2.fairfactories.org": { "tier": 3, "label": "RSC/Accord Factory API" },
+      "global-standard.org":      { "tier": 3, "label": "GOTS" },
+
+      "reuters.com":              { "tier": 3, "label": "Reuters" },
+      "bbc.com":                  { "tier": 3, "label": "BBC" },
+      "bbc.co.uk":                { "tier": 3, "label": "BBC" },
+      "ft.com":                   { "tier": 3, "label": "Financial Times" },
+      "nytimes.com":              { "tier": 3, "label": "New York Times" },
+      "theguardian.com":          { "tier": 3, "label": "The Guardian" },
+      "bloomberg.com":            { "tier": 3, "label": "Bloomberg" },
+      "wsj.com":                  { "tier": 3, "label": "Wall Street Journal" },
+      "aljazeera.com":            { "tier": 3, "label": "Al Jazeera" },
+
+      "glassdoor.com":            { "tier": 4, "label": "Glassdoor" },
+      "indeed.com":               { "tier": 4, "label": "Indeed" },
+      "linkedin.com":             { "tier": 4, "label": "LinkedIn" },
+      "wikipedia.org":            { "tier": 4, "label": "Wikipedia" }
+    }
+  },
+
+  "global": {
+    "sanctions_screening": {
+      "sources": [
+        {"source_id": "ofac_xml",           "tool": "screen_sanctions_files", "notes": "US Treasury sanctions list"},
+        {"source_id": "un_xml",             "tool": "screen_sanctions_files", "notes": "UN Security Council consolidated list"},
+        {"source_id": "eu_xml",             "tool": "screen_sanctions_files", "notes": "EU consolidated sanctions"},
+        {"source_id": "uk_xml",             "tool": "screen_sanctions_files", "notes": "UK FCDO sanctions (formerly HMT)"},
+        {"source_id": "opensanctions",      "tool": "opensanctions_match",   "notes": "Aggregated sanctions + PEP data"}
+      ]
+    },
+    "country_indices": {
+      "sources": [
+        {"source_id": "cpi",                "tool": "cpi_lookup",            "notes": "Transparency International Corruption Perceptions Index"},
+        {"source_id": "worldbank_esg",      "tool": "worldbank_esg",         "notes": "WGI governance + child labor indicators"},
+        {"source_id": "epi",                "tool": "country_indices",       "notes": "Environmental Performance Index"},
+        {"source_id": "ituc",               "tool": "country_indices",       "notes": "Global Rights Index"},
+        {"source_id": "gsi",                "tool": "country_indices",       "notes": "Global Slavery Index"},
+        {"source_id": "tip",                "tool": "country_indices",       "notes": "Trafficking in Persons tier"}
+      ]
+    },
+    "company_registry": {
+      "sources": [
+        {"source_id": "opencorporates",     "tool": "opencorporates_lookup", "notes": "Company name, company number, jurisdiction — 140+ jurisdictions"}
+      ]
+    },
+    "forced_labor": {
+      "sources": [
+        {"source_id": "ilab",               "tool": "check_forced_labor",    "notes": "List of Goods Produced by Child/Forced Labor"},
+        {"source_id": "uflpa",              "tool": "check_uflpa",           "notes": "Uyghur Forced Labor Prevention Act"}
+      ]
+    },
+    "modern_slavery": {
+      "sources": [
+        {"source_id": "modern_slavery_uk",  "tool": "check_modern_slavery",  "notes": "CSV-based UK registry"},
+        {"source_id": "modern_slavery_au",  "url": "https://modernslaveryregister.gov.au/statements/?q={supplier_name}", "notes": "GET search — q= parameter matches entity name, ABN, keywords; paginated at 20/page"},
+        {"source_id": "modern_slavery_ca",  "url": "https://www.publicsafety.gc.ca/cnt/rsrcs/lbrr/ctlg/rslts-en.aspx?l=7&qs={supplier_name}", "notes": "Public Safety Canada library catalog — qs= parameter takes entity name"}
+      ],
+      "web_search_pattern": "\"{supplier_name}\" modern slavery statement"
+    }
+  },
+
+  "countries": {
+    "BD": {
+      "company_registry": {
+        "sources": [
+          {"source_id": "scraped_registries", "name": "DIFE (LIMA)", "url": "https://lima.dife.gov.bd/public-report/factory-profile-list-filter?factory_name={supplier_name}", "notes": "Dept of Inspection for Factories — LIMA system; GET search by factory_name"}
+        ],
+        "general_tips": "BD registries have limited online presence. RJSC search often requires exact Bangla name or registration number. Try English transliterations."
+      },
+      "apparel_sector": {
+        "sources": [
+          {"name": "BGMEA", "url": "https://www.bgmea.com.bd/page/member-list?keyword={supplier_name}", "notes": "GET search by keyword; returns member name + registration number"},
+          {"name": "RSC Bangladesh", "url": "https://accord2.fairfactories.org/api/v1/factories?language=en&name={supplier_name}", "notes": "REST JSON API — no auth required; returns factory name, status, worker count, inspection links"}
+        ],
+        "certifications": ["GOTS", "OEKO-TEX", "WRAP", "SA8000"]
+      }
+    },
+    "GB": {
+      "company_registry": {
+        "sources": [
+          {"source_id": "companies_house", "url": "https://find-and-update.company-information.service.gov.uk/search/companies?q={supplier_name}", "notes": "Free UK company search — returns name, company number, address, status"}
+        ]
+      }
+    },
+    "US": {
+      "company_registry": {
+        "sources": [
+          {"name": "SEC EDGAR (EFTS)", "url": "https://efts.sec.gov/LATEST/search-index?q={supplier_name}", "notes": "Full-text search API — returns JSON; supports forms= filter; include User-Agent header (10 req/s limit)"}
+        ]
+      },
+      "regulatory_enforcement": {
+        "sources": [
+          {"name": "EPA ECHO", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_fn={supplier_name}", "notes": "JSON API — returns QueryID; call get_qid?qid=QID&output=JSON for records; old domain ofmpub.epa.gov is dead"},
+          {"name": "OSHA", "url": "https://www.osha.gov/ords/imis/establishment.search?establishment={supplier_name}", "notes": "Returns HTML — inspection activity, dates, violation counts; path changed from /pls/imis/ to /ords/imis/"}
+        ]
+      }
+    },
+    "FR": {
+      "company_registry": {
+        "sources": [
+          {"source_id": "inpi", "url": "https://recherche-entreprises.api.gouv.fr/search?q={supplier_name}", "notes": "Free French govt JSON API — no auth; preferred over data.inpi.fr which requires JS rendering"},
+          {"name": "Societe.com", "url": "https://www.societe.com/cgi-bin/search?q={supplier_name}", "notes": "GET search — returns enterprises, executives, documents"}
+        ]
+      }
+    },
+    "IN": {
+      "company_registry": {
+        "sources": [
+          {"name": "Zaubacorp (MCA mirror)", "url": "https://www.zaubacorp.com/companysearchresults/{supplier_name}", "notes": "Mirrors MCA data; requires BrightData; returns CIN, name, address; detail pages at /{SLUG-CIN}"},
+          {"name": "Tofler", "url": "https://www.tofler.in", "notes": "No direct search URL; use search_pattern to discover company page, then scrape for CIN, directors, financials summary", "search_pattern": "\"{supplier_name}\" site:tofler.in"}
+        ]
+      }
+    },
+    "CN": {
+      "company_registry": {
+        "sources": [
+          {"name": "NECIPS", "url": "https://www.gsxt.gov.cn/corp-query-search-1.html", "notes": "JS-only with slider CAPTCHA + geo-blocked outside China; use search_pattern fallback", "search_pattern": "\"{supplier_name}\" site:gsxt.gov.cn"}
+        ]
+      }
+    }
+  }
+}

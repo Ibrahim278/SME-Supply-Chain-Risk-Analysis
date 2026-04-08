@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "goldenCopy": {
+      "publishDate": "2026-03-06T16:00:00Z"
+    },
+    "pagination": {
+      "currentPage": 1,
+      "perPage": 3,
+      "from": 1,
+      "to": 3,
+      "total": 106,
+      "lastPage": 36
+    }
+  },
+  "links": {
+    "first": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=BMW&page%5Bnumber%5D=1&page%5Bsize%5D=3",
+    "next": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=BMW&page%5Bnumber%5D=2&page%5Bsize%5D=3",
+    "last": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=BMW&page%5Bnumber%5D=36&page%5Bsize%5D=3"
+  },
+  "data": [
+    {
+      "type": "lei-records",
+      "id": "2138005CD4S1SP96MD71",
+      "attributes": {
+        "lei": "2138005CD4S1SP96MD71",
+        "entity": {
+          "legalName": {
+            "name": "BMW ASSOCIATES",
+            "language": "en"
+          },
+          "otherNames": [],
+          "transliteratedOtherNames": [],
+          "legalAddress": {
+            "language": "en",
+            "addressLines": [
+              "6 CHURCH LANE"
+            ],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "GRANBOROUGH",
+            "region": "GB-BKM",
+            "country": "GB",
+            "postalCode": "MK18 3NN"
+          },
+          "headquartersAddress": {
+            "language": "en",
+            "addressLines": [
+              "6 CHURCH LANE"
+            ],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "GRANBOROUGH",
+            "region": "GB-BKM",
+            "country": "GB",
+            "postalCode": "MK18 3NN"
+          },
+          "registeredAt": {
+            "id": "RA999999",
+            "other": null
+          },
+          "registeredAs": null,
+          "jurisdiction": "GB",
+          "category": "GENERAL",
+          "legalForm": {
+            "id": "8888",
+            "other": "PARTNERSHIP"
+          },
+          "associatedEntity": {
+            "lei": null,
+            "name": null
+          },
+          "status": "ACTIVE",
+          "expiration": {
+            "date": null,
+            "reason": null
+          },
+          "successorEntity": {
+            "lei": null,
+            "name": null
+          },
+          "successorEntities": [],
+          "creationDate": null,
+          "subCategory": null,
+          "otherAddresses": [],
+          "eventGroups": []
+        },
+        "registration": {
+          "initialRegistrationDate": "2017-12-18T00:00:00Z",
+          "lastUpdateDate": "2019-04-09T13:11:57Z",
+          "status": "LAPSED",
+          "nextRenewalDate": "2018-12-18T00:00:00Z",
+          "managingLou": "213800WAVVOPS85N2205",
+          "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+          "validatedAt": {
+            "id": "RA999999",
+            "other": null
+          },
+          "validatedAs": null,
+          "otherValidationAuthorities": []
+        },
+        "bic": null,
+        "mic": null,
+        "ocid": null,
+        "qcc": null,
+        "spglobal": [
+          "556076067"
+        ],
+        "conformityFlag": "NON_CONFORMING"
+      },
+      "relationships": {
+        "managing-lou": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/2138005CD4S1SP96MD71/managing-lou"
+          }
+        },
+        "lei-issuer": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/2138005CD4S1SP96MD71/lei-issuer"
+          }
+        },
+        "field-modifications": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/2138005CD4S1SP96MD71/field-modifications"
+          }
+        },
+        "direct-parent": {
+          "links": {
+            "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2138005CD4S1SP96MD71/direct-parent-reporting-exception"
+          }
+        },
+        "ultimate-parent": {
+          "links": {
+            "reporting-exception": "https://api.gleif.org/api/v1/lei-records/2138005CD4S1SP96MD71/ultimate-parent-reporting-exception"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.gleif.org/api/v1/lei-records/2138005CD4S1SP96MD71"
+      }
+    },
+    {
+      "type": "lei-records",
+      "id": "969500QW8HSKLBA6L382",
+      "attributes": {
+        "lei": "969500QW8HSKLBA6L382",
+        "entity": {
+          "legalName": {
+            "name": "BMW FINANCE",
+            "language": "fr"
+          },
+          "otherNames": [],
+          "transliteratedOtherNames": [],
+          "legalAddress": {
+            "language": "fr",
+            "addressLines": [
+              "5 RUE DES HERONS"
+            ],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "MONTIGNY-LE-BRETONNEUX",
+            "region": null,
+            "country": "FR",
+            "postalCode": "78180"
+          },
+          "headquartersAddress": {
+            "language": "fr",
+            "addressLines": [
+              "5 RUE DES HERONS"
+            ],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "MONTIGNY-LE-BRETONNEUX",
+            "region": null,
+            "country": "FR",
+            "postalCode": "78180"
+          },
+          "registeredAt": {
+            "id": "RA000189",
+            "other": null
+          },
+          "registeredAs": "343606448",
+          "jurisdiction": "FR",
+          "category": "GENERAL",
+          "legalForm": {
+            "id": "H1U2",
+            "other": null
+          },
+          "associatedEntity": {
+            "lei": null,
+            "name": null
+          },
+          "status": "ACTIVE",
+          "expiration": {
+            "date": null,
+            "reason": null
+          },
+          "successorEntity": {
+            "lei": null,
+            "name": null
+          },
+          "successorEntities": [],
+          "creationDate": "1988-01-18T23:00:00Z",
+          "subCategory": null,
+          "otherAddresses": [],
+          "eventGroups": []
+        },
+        "registration": {
+          "initialRegistrationDate": "2014-03-25T23:00:00Z",
+          "lastUpdateDate": "2026-02-06T21:08:47Z",
+          "status": "ISSUED",
+          "nextRenewalDate": "2027-03-13T03:09:25Z",
+          "managingLou": "969500Q2MA9VBQ8BG884",
+          "corroborationLevel": "FULLY_CORROBORATED",
+          "validatedAt": {
+            "id": "RA000189",
+            "other": null
+          },
+          "validatedAs": "343606448",
+          "otherValidationAuthorities": []
+        },
+        "bic": [
+          "BMFCFR21XXX"
+        ],
+        "mic": null,
+        "ocid": "fr/343606448",
+        "qcc": "QFRRFE0TDD",
+        "spglobal": [
+          "111407313"
+        ],
+        "conformityFlag": "CONFORMING"
+      },
+      "relationships": {
+        "managing-lou": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/managing-lou"
+          }
+        },
+        "lei-issuer": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/lei-issuer"
+          }
+        },
+        "field-modifications": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/field-modifications"
+          }
+        },
+        "direct-parent": {
+          "links": {
+            "relationship-record": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/direct-parent-relationship",
+            "lei-record": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/direct-parent"
+          }
+        },
+        "ultimate-parent": {
+          "links": {
+            "relationship-record": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/ultimate-parent-relationship",
+            "lei-record": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382/ultimate-parent"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.gleif.org/api/v1/lei-records/969500QW8HSKLBA6L382"
+      }
+    },
+    {
+      "type": "lei-records",
+      "id": "724500VS8LA2K3Z3A092",
+      "attributes": {
+        "lei": "724500VS8LA2K3Z3A092",
+        "entity": {
+          "legalName": {
+            "name": "BMW Investments B.V.",
+            "language": "nl"
+          },
+          "otherNames": [],
+          "transliteratedOtherNames": [],
+          "legalAddress": {
+            "language": "nl",
+            "addressLines": [
+              "Calsstraat 11"
+            ],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Sint-Oedenrode",
+            "region": null,
+            "country": "NL",
+            "postalCode": "5491CP"
+          },
+          "headquartersAddress": {
+            "language": "nl",
+            "addressLines": [
+              "Calsstraat 11"
+            ],
+            "addressNumber": null,
+            "addressNumberWithinBuilding": null,
+            "mailRouting": null,
+            "city": "Sint-Oedenrode",
+            "region": null,
+            "country": "NL",
+            "postalCode": "5491CP"
+          },
+          "registeredAt": {
+            "id": "RA000463",
+            "other": null
+          },
+          "registeredAs": "92840884",
+          "jurisdiction": "NL",
+          "category": "GENERAL",
+          "legalForm": {
+            "id": "54M6",
+            "other": null
+          },
+          "associatedEntity": {
+            "lei": null,
+            "name": null
+          },
+          "status": "ACTIVE",
+          "expiration": {
+            "date": null,
+            "reason": null
+          },
+          "successorEntity": {
+            "lei": null,
+            "name": null
+          },
+          "successorEntities": [],
+          "creationDate": "2024-01-31T23:00:00Z",
+          "subCategory": null,
+          "otherAddresses": [],
+          "eventGroups": []
+        },
+        "registration": {
+          "initialRegistrationDate": "2025-12-19T14:16:28Z",
+          "lastUpdateDate": "2025-12-19T14:16:28Z",
+          "status": "ISSUED",
+          "nextRenewalDate": "2026-12-19T14:16:19Z",
+          "managingLou": "724500A93Z8V1MJK5349",
+          "corroborationLevel": "FULLY_CORROBORATED",
+          "validatedAt": {
+            "id": "RA000463",
+            "other": null
+          },
+          "validatedAs": "92840884",
+          "otherValidationAuthorities": []
+        },
+        "bic": null,
+        "mic": null,
+        "ocid": null,
+        "qcc": "QNL3BSPF4A",
+        "spglobal": [
+          "1975223079"
+        ],
+        "conformityFlag": "CONFORMING"
+      },
+      "relationships": {
+        "managing-lou": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/724500VS8LA2K3Z3A092/managing-lou"
+          }
+        },
+        "lei-issuer": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/724500VS8LA2K3Z3A092/lei-issuer"
+          }
+        },
+        "field-modifications": {
+          "links": {
+            "related": "https://api.gleif.org/api/v1/lei-records/724500VS8LA2K3Z3A092/field-modifications"
+          }
+        },
+        "direct-parent": {
+          "links": {
+            "reporting-exception": "https://api.gleif.org/api/v1/lei-records/724500VS8LA2K3Z3A092/direct-parent-reporting-exception"
+          }
+        },
+        "ultimate-parent": {
+          "links": {
+            "reporting-exception": "https://api.gleif.org/api/v1/lei-records/724500VS8LA2K3Z3A092/ultimate-parent-reporting-exception"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.gleif.org/api/v1/lei-records/724500VS8LA2K3Z3A092"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Pre-migration baseline test results (Phase 13, before any changes):
+717 passed in 13.69s
+Date: 2026-03-25T08:11:26Z
+Branch: build-final (merged into worktree)

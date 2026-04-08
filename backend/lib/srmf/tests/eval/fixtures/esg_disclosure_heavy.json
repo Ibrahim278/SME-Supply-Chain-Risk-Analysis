@@ -1,0 +1,164 @@
+{
+  "scenario_id": "esg_disclosure_heavy",
+  "scenario_type": "esg_disclosure",
+  "supplier_name": "Greenfield Consumer Products PLC",
+  "country_code": "GB",
+  "sector": "Consumer Goods",
+  "description": "ESG-disclosure-heavy scenario for a well-established UK consumer goods company with comprehensive sustainability disclosures, modern slavery statements, third-party audits, and sector certifications. Demonstrates what a high-confidence, low-risk assessment looks like when extensive disclosure documentation is available.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.greenfield-products.example.co.uk/sustainability",
+      "extraction_goal": "Extract ESG disclosures, modern slavery statements, audit history, certifications, and supply chain due diligence documentation",
+      "source_page_text": "Greenfield Consumer Products PLC is a UK-based consumer goods manufacturer headquartered in Bristol, specializing in household cleaning products and personal care items. Listed on the London Stock Exchange (LSE: GFP), the company employs 4,200 people across facilities in the UK, France, and Poland.\n\nBeneficial ownership is fully disclosed per Companies House requirements. Major shareholders include Blackrock (8.2%), Vanguard (6.1%), and the Greenfield Foundation (12.4%). The board includes 9 directors, all screened annually for PEP status and sanctions exposure.\n\nGreenfield publishes a comprehensive annual sustainability report following GRI Standards and TCFD recommendations. The company holds ISO 14001 (environmental), ISO 45001 (occupational health and safety), and SA8000 (social accountability) certifications across all manufacturing sites. A Rainforest Alliance certification covers sustainably sourced palm oil ingredients.\n\nThe company publishes an annual Modern Slavery Statement under the UK Modern Slavery Act 2015, covering supply chain mapping, risk assessment, training programs, and remediation actions. A third-party social audit by SGS was completed in 2024 covering all three manufacturing facilities with no critical findings.\n\nGreenfield maintains a supplier code of conduct requiring compliance with the ETI Base Code, UN Guiding Principles on Business and Human Rights, and local environmental regulations. A confidential whistleblowing hotline operated by Safecall provides an independent grievance mechanism for employees and supply chain workers.\n\nThe company participates in the Sedex Members Ethical Trade Audit (SMETA) program and publishes its audit results. CDP Climate Change score: B (Management level). EcoVadis sustainability rating: Gold medal (score 72/100).",
+      "summary_text": "Greenfield Consumer Products PLC is a Bristol-headquartered, LSE-listed consumer goods manufacturer with 4,200 employees. Full beneficial ownership disclosed (Blackrock 8.2%, Vanguard 6.1%, Greenfield Foundation 12.4%). Holds ISO 14001, ISO 45001, SA8000, and Rainforest Alliance certifications. Publishes annual sustainability report (GRI/TCFD), Modern Slavery Statement, and undergoes SGS third-party audits. Supplier code aligned with ETI Base Code. Independent whistleblowing hotline via Safecall. CDP score B, EcoVadis Gold.",
+      "actual_output_json": "{\"url\": \"https://www.greenfield-products.example.co.uk/sustainability\", \"summary\": \"Greenfield Consumer Products PLC is a Bristol-headquartered, LSE-listed consumer goods manufacturer with 4,200 employees. Full beneficial ownership disclosed (Blackrock 8.2%, Vanguard 6.1%, Greenfield Foundation 12.4%). Holds ISO 14001, ISO 45001, SA8000, and Rainforest Alliance certifications. Publishes annual sustainability report (GRI/TCFD), Modern Slavery Statement, and undergoes SGS third-party audits. Supplier code aligned with ETI Base Code. Independent whistleblowing hotline via Safecall. CDP score B, EcoVadis Gold.\", \"links\": [{\"url\": \"https://www.greenfield-products.example.co.uk/modern-slavery-statement-2024\", \"anchor_text\": \"Modern Slavery Statement 2024\"}, {\"url\": \"https://www.greenfield-products.example.co.uk/sustainability-report-2024\", \"anchor_text\": \"Annual Sustainability Report 2024\"}, {\"url\": \"https://www.greenfield-products.example.co.uk/supplier-code\", \"anchor_text\": \"Supplier Code of Conduct\"}], \"source_domain\": \"greenfield-products.example.co.uk\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "UK LSE-listed consumer goods, full ownership disclosed, ISO 14001/45001/SA8000 certified, modern slavery statement, SGS audit, ETI Base Code, whistleblowing hotline, CDP B, EcoVadis Gold"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 5, "T2": 0, "T3": 5, "T4": 10, "T5": 3, "T6": 3, "T7": 0},
+        "composite_score": 3.9,
+        "traffic_light": "green",
+        "confidence_grade": "A",
+        "confidence_reasoning": "8 reputable sources consulted including GLEIF, OpenSanctions, CPI, modern slavery registry, web research with comprehensive sustainability documentation. All major data points verified. High-confidence assessment.",
+        "red_flags": [],
+        "research_gaps": []
+      },
+      "actual_output": "# Supplier Risk Assessment: Greenfield Consumer Products PLC\n\n## Executive Summary\n\nGreenfield Consumer Products PLC presents a **very low risk profile** (composite score: 3.9/100, GREEN) with the highest confidence grade (A). The Bristol-headquartered, LSE-listed consumer goods manufacturer demonstrates exemplary governance, comprehensive ESG disclosure, and robust supply chain due diligence across all assessment dimensions.\n\n## Key Findings\n\n### Identity & Ownership (T1: 5/100)\nLSE-listed with active LEI. Full beneficial ownership disclosed via Companies House. Major institutional shareholders (Blackrock, Vanguard) and Greenfield Foundation identified. All directors screened annually. No PEP or INTERPOL hits. T1_CLEAR fired at minimum risk.\n\n### Sanctions & Watchlists (T2: 0/100)\nClean screening across all sanctions and watchlist databases for entity and all associated persons. T2_CLEAR fired at 0 points.\n\n### Labour & Human Rights (T3: 5/100)\nUK is TIP Tier 1 (T3_TIP: 0). Company publishes Modern Slavery Statement with supply chain mapping and remediation actions. SA8000 certification demonstrates commitment to social accountability. T3_MITIGATING partially offsets any residual risk. Minimal T3_CLEAR points.\n\n### Environment (T4: 10/100)\nConsumer goods sector carries moderate environmental base risk (T4_SECTOR_BASE: 10). ISO 14001 certification, Rainforest Alliance certification for palm oil, and CDP B score demonstrate active environmental management. No environmental incidents found.\n\n### Governance & Corruption (T5: 3/100)\nUK CPI score 71/100 indicates low corruption environment. Strong WGI governance indicators. No adverse media or corruption allegations. T5_CLEAR fired at minimum.\n\n### Country & Sector Context (T6: 3/100)\nUK presents very low contextual risk. Strong CPI, ITUC rating 3, no child labor concerns, minimal GSI prevalence. T6_LOW_RISK fired.\n\n### Disclosure & Transparency (T7: 0/100)\nExceptional disclosure profile. Modern Slavery Statement, sustainability report (GRI/TCFD), supplier code (ETI Base Code), grievance mechanism (Safecall hotline), third-party audit (SGS), sector certifications (SA8000, Rainforest Alliance), SMETA participation, EcoVadis Gold. T7_FULL_DISCLOSURE fired at 0 points (maximum transparency).\n\n## Confidence & Limitations\n\n**Confidence Grade: A** -- 8 reputable sources consulted with comprehensive documentation available. No significant data gaps.\n\n## Recommendation\n\nStandard onboarding procedures appropriate. No enhanced due diligence required. Exemplary supplier for benchmarking purposes.",
+      "supplier_name": "Greenfield Consumer Products PLC",
+      "country_code": "GB"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-gleif-greenfield-001",
+          "source_id": "gleif",
+          "source_url": "https://api.gleif.org/api/v1/lei-records",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_CLEAR"],
+          "category": "identity",
+          "summary": "Active LEI. LSE-listed, full beneficial ownership disclosed via Companies House. Directors screened, no PEP or INTERPOL hits.",
+          "confidence": 0.98,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-opensanctions-greenfield-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No matches on any sanctions or watchlists for entity or associated persons.",
+          "confidence": 0.98,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-cpi-gb-001",
+          "source_id": "cpi",
+          "source_url": "https://www.transparency.org/cpi",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T5", "T6"],
+          "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+          "category": "governance",
+          "summary": "UK CPI score: 71/100. Low corruption risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:02:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-modern-slavery-uk-greenfield-001",
+          "source_id": "modern_slavery_uk",
+          "source_url": "https://modern-slavery-statement-registry.service.gov.uk",
+          "source_tier": 1,
+          "source_type": "registry_check",
+          "theme_tags": ["T3", "T7"],
+          "indicator_ids": ["T3_MITIGATING", "T7_FULL_DISCLOSURE"],
+          "category": "modern_slavery",
+          "summary": "Modern Slavery Statement found on UK registry. Statement covers supply chain mapping, risk assessment, training, and remediation. Quality indicators positive.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:03:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-country-indices-gb-001",
+          "source_id": "country_indices",
+          "source_url": null,
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T3", "T6"],
+          "indicator_ids": ["T3_TIP", "T6_ITUC", "T6_LOW_RISK"],
+          "category": "country_risk",
+          "summary": "UK: TIP Tier 1, ITUC rating 3, EPI score 77.7. Very low contextual risk.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:04:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-web-greenfield-sustainability-001",
+          "source_id": "web",
+          "source_url": "https://www.greenfield-products.example.co.uk/sustainability",
+          "source_domain": "greenfield-products.example.co.uk",
+          "source_tier": 4,
+          "source_type": "web_scrape",
+          "theme_tags": ["T4", "T7"],
+          "indicator_ids": ["T7_FULL_DISCLOSURE"],
+          "category": "disclosure",
+          "summary": "Comprehensive sustainability documentation: GRI/TCFD reporting, ISO 14001/45001/SA8000, Rainforest Alliance, SGS audit, ETI Base Code supplier code, Safecall whistleblowing hotline, SMETA participation, CDP B, EcoVadis Gold.",
+          "confidence": 0.85,
+          "timestamp": "2025-12-15T10:05:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Greenfield Consumer Products PLC (GB, Consumer Goods) with comprehensive disclosure data available.\n\nT1 Identity & Ownership (5/100): LSE-listed with active LEI and full Companies House disclosure. All directors screened annually with no PEP or INTERPOL hits. T1_CLEAR fires at minimum (5 points). Exemplary identity transparency.\n\nT2 Sanctions & Watchlists (0/100): Clean across all databases. T2_CLEAR fires at 0 points.\n\nT3 Labour & Human Rights (5/100): UK TIP Tier 1 (T3_TIP: 0). Modern Slavery Statement with comprehensive content. SA8000 certification. T3_MITIGATING applies (full suite: policy + code + grievance = -15), capped at floor. Residual T3_CLEAR at minimum.\n\nT4 Environment (10/100): Consumer goods moderate base risk (T4_SECTOR_BASE: 10). ISO 14001 and Rainforest Alliance certifications demonstrate active management. No incidents. CDP B score validates.\n\nT5 Governance & Corruption (3/100): UK CPI 71 yields very low inversion (T5_CPI_INVERT: 3 normalized). Strong WGI indicators. No adverse findings. T5_CLEAR at minimum.\n\nT6 Country & Sector Context (3/100): UK is very low contextual risk. CPI contribution minimal. ITUC rating 3 (0 points). No ILAB, GSI, or child labor concerns. T6_LOW_RISK at minimum.\n\nT7 Disclosure & Transparency (0/100): Full disclosure suite present. Modern slavery statement, sustainability report, supplier code, grievance mechanism, third-party audit, sector certifications. T7_FULL_DISCLOSURE fires at 0 points (maximum transparency achieved).",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 5.0, \"T2\": 0.0, \"T3\": 5.0, \"T4\": 10.0, \"T5\": 3.0, \"T6\": 3.0, \"T7\": 0.0}, \"composite_score\": 3.9, \"traffic_light\": \"green\", \"confidence_grade\": \"A\", \"confidence_reasoning\": \"8 reputable sources consulted including GLEIF, OpenSanctions, CPI, modern slavery registry, web research with comprehensive sustainability documentation. All major data points verified. High-confidence assessment.\", \"red_flags\": [], \"research_gaps\": [], \"judgement_reasoning\": {}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"All clear (LSE-listed, BO disclosed, no PEPs)\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T3\": [{\"id\": \"T3_TIP\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"TIP tier: Tier 1\"}, {\"id\": \"T3_MITIGATING\", \"points\": -15.0, \"evaluation\": \"judgemental\", \"description\": \"Has policy + supplier code + grievance channel (full suite)\"}], \"T4\": [{\"id\": \"T4_SECTOR_BASE\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"Moderate sector base (consumer goods)\"}], \"T5\": [{\"id\": \"T5_CPI_INVERT\", \"points\": 3.0, \"evaluation\": \"deterministic\", \"description\": \"CPI inversion (100 - 71 = 29, normalized)\"}], \"T6\": [{\"id\": \"T6_LOW_RISK\", \"points\": 3.0, \"evaluation\": \"deterministic\", \"description\": \"Low contextual risk\"}], \"T7\": [{\"id\": \"T7_FULL_DISCLOSURE\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"Full disclosure suite present\"}]}}",
+      "theme_scores": {"T1": 5.0, "T2": 0.0, "T3": 5.0, "T4": 10.0, "T5": 3.0, "T6": 3.0, "T7": 0.0}
+    },
+    "agents": {
+      "input_description": "Assess Greenfield Consumer Products PLC (GB, Consumer Goods) -- ESG-disclosure-heavy scenario",
+      "actual_output": "Assessment complete",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Greenfield Consumer Products PLC\", \"country\": \"GB\"}", "result_preview": "Active LEI found"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Greenfield Consumer Products PLC\", \"schema_\": \"LegalEntity\", \"country\": \"GB\"}", "result_preview": "No sanctions matches"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"GB\"}", "result_preview": "CPI: 71"},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"GB\"}", "result_preview": "TIP: Tier 1, ITUC: 3"},
+        {"tool_name": "check_modern_slavery", "node_name": "identity", "args": "{\"name\": \"Greenfield Consumer Products PLC\"}", "result_preview": "UK modern slavery statement found"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Greenfield Consumer Products PLC controversy scandal\"}", "result_preview": "No adverse media results"},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.greenfield-products.example.co.uk/sustainability\"}", "result_preview": "Comprehensive ESG documentation found"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 3.9, Traffic: green, Confidence: A"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "check_modern_slavery", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Greenfield Consumer Products PLC\", \"country\": \"GB\"}", "result_preview": "LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Greenfield Consumer Products PLC\"}", "result_preview": "No matches"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"GB\"}", "result_preview": "CPI: 71"},
+      {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"GB\"}", "result_preview": "Indices loaded"},
+      {"tool_name": "check_modern_slavery", "node_name": "identity", "args": "{\"name\": \"Greenfield Consumer Products PLC\"}", "result_preview": "Statement found"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Greenfield Consumer Products PLC\"}", "result_preview": "No results"},
+      {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.greenfield-products.example.co.uk/sustainability\"}", "result_preview": "Summarized"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Scored"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "narrative"]
+  }
+}

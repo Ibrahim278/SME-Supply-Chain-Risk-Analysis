@@ -1,0 +1,470 @@
+{
+  "_description": "Real-world supplier test cases for E2E pipeline testing. Each case is designed to exercise specific scoring paths and data source combinations.",
+  "_last_verified": "2026-03-23",
+
+  "test_cases": [
+    {
+      "id": "TC01_CLEAN",
+      "scenario": "Clean supplier — low-risk across all themes",
+      "input": {
+        "supplier_name": "Novo Nordisk A/S",
+        "country": "DK",
+        "sector": "pharma"
+      },
+      "rationale": "Novo Nordisk is a publicly traded Danish pharmaceutical company (NYSE: NVO) with strong ESG credentials, headquartered in Bagsvaerd. Denmark ranks #1 on CPI (89), Tier 1 on TIP, ITUC rating 1, EPI 67.7, and GSI prevalence 0.642/1000. The company has a verified LEI in GLEIF and publishes comprehensive sustainability reports. No sanctions, no UFLPA link, no adverse labor or environmental findings expected.",
+      "expected": {
+        "overall_risk_band": "GREEN",
+        "confidence_grade": "A",
+        "edd_recommended": false,
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [0, 15],
+            "rationale": "LEI found (549300DAQ1CVT6CXN342), registered entity, public ownership structure via GLEIF Level 2. No PEP hits expected."
+          },
+          "T2_sanctions": {
+            "score_range": [0, 5],
+            "rationale": "Clean on all sanctions lists. OpenSanctions should return no matches for OFAC, UN, EU, UK, BIS, World Bank debarment."
+          },
+          "T3_labor": {
+            "score_range": [0, 15],
+            "rationale": "Denmark is TIP Tier 1 (+0). No ILAB goods for Denmark pharma. No UFLPA link. Company publishes supplier code and modern slavery statement."
+          },
+          "T4_environment": {
+            "score_range": [0, 15],
+            "rationale": "Pharma is not a high-risk sector base. Denmark EPI 67.7 (good). Company has net-zero commitments and environmental policy."
+          },
+          "T5_governance": {
+            "score_range": [0, 10],
+            "rationale": "CPI inversion: 100-89=11 (+low). WGI for DK is very high (near +2.0). No corruption allegations expected."
+          },
+          "T6_country": {
+            "score_range": [0, 10],
+            "rationale": "DK: CPI 89, ITUC 1, GSI 0.642/1000, TIP Tier 1, no ILAB goods for pharma sector. All country indices favorable."
+          },
+          "T7_disclosure": {
+            "score_range": [0, 15],
+            "rationale": "Major public company with integrated ESG reporting since 2004, modern slavery statement, supplier code, grievance mechanism."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "HIT — LEI 549300DAQ1CVT6CXN342, entity status ACTIVE, parent relationship available",
+          "opensanctions_sanctions": "NO_MATCH expected across all sanctions datasets",
+          "opensanctions_pep": "NO_MATCH expected",
+          "cpi": "HIT — DK score 89 (2025)",
+          "tip": "HIT — DK Tier 1",
+          "epi": "HIT — DK 67.7",
+          "ituc": "HIT — DK rating 1",
+          "gsi": "HIT — DK prevalence 0.642/1000",
+          "ilab": "NO_MATCH — no pharma goods for Denmark",
+          "uflpa": "NO_MATCH",
+          "wb_child_labor": "NO_DATA for DK (developed country)",
+          "modern_slavery_uk": "NO_MATCH (not UK entity, but may file voluntarily)",
+          "opencorporates": "HIT expected — Danish jurisdiction"
+        }
+      }
+    },
+
+    {
+      "id": "TC02_SANCTIONED",
+      "scenario": "Sanctioned entity — should trigger sanctions short-circuit and EDD",
+      "input": {
+        "supplier_name": "Promsvyazbank",
+        "country": "RU",
+        "sector": "generic"
+      },
+      "rationale": "Promsvyazbank Public Joint Stock Company (PSB) is a Russian state-owned bank designated by OFAC on 2022-02-22 under E.O. 14024 for operating in the defense and financial services sectors of the Russian Federation. It was nationalized in 2018 and repurposed to finance the Russian defense industry. Listed on OFAC SDN, EU, UK, and other sanctions lists. Russia: CPI 22, TIP Tier 3, ITUC 5, EPI 46.7.",
+      "expected": {
+        "overall_risk_band": "RED",
+        "confidence_grade": "A",
+        "edd_recommended": true,
+        "red_flags_triggered": [1, 7],
+        "short_circuit": true,
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [25, 55],
+            "rationale": "No LEI found in GLEIF (+15). Russian state-owned bank, beneficial ownership opacity likely (+30). Name-only resolution (+10)."
+          },
+          "T2_sanctions": {
+            "score_range": [50, 100],
+            "rationale": "Exact match on OFAC SDN (+50). Also on EU FSF, UK FCDO, and multiple other lists. Triggers immediate EDD and short-circuit."
+          },
+          "T5_governance": {
+            "score_range": [50, 80],
+            "rationale": "CPI inversion: 100-22=78 (+high). WGI very poor. State-owned defense bank = corruption risk."
+          },
+          "T6_country": {
+            "score_range": [50, 80],
+            "rationale": "RU: CPI 22, TIP Tier 3 (+20), ITUC 5 (+20), GSI 13.0/1000 (+high), EPI 46.7 (poor)."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "NO_MATCH — no LEI found for Promsvyazbank in RU",
+          "opensanctions_sanctions": "MULTI_HIT — OFAC SDN (us_ofac_sdn), EU FSF (eu_fsf), UK FCDO (gb_fcdo_sanctions). High confidence match expected (score >= 0.9).",
+          "opensanctions_pep": "POSSIBLE — state-owned entity, directors may appear in PEP datasets",
+          "cpi": "HIT — RU score 22 (2025)",
+          "tip": "HIT — RU Tier 3",
+          "epi": "HIT — RU 46.7",
+          "ituc": "HIT — RU rating 5",
+          "gsi": "HIT — RU prevalence 13.0/1000",
+          "ilab": "HIT — Russia has goods on forced labor list",
+          "uflpa": "NO_MATCH — UFLPA targets China/Xinjiang entities"
+        }
+      }
+    },
+
+    {
+      "id": "TC03_HIGH_RISK_ENVIRONMENTAL",
+      "scenario": "High-risk supplier — major documented environmental disaster, not sanctioned",
+      "input": {
+        "supplier_name": "Formosa Ha Tinh Steel Corporation",
+        "country": "VN",
+        "sector": "generic"
+      },
+      "rationale": "Formosa Ha Tinh Steel Corporation (Vietnamese: Cong Ty TNHH Gang Thep Hung Nghiep Formosa Ha Tinh) is a steel plant in Vietnam's Ha Tinh province, subsidiary of Taiwan's Formosa Plastics Group. In April 2016 it discharged toxic chemicals (cyanide, phenols) into the sea, killing an estimated 115 tons of fish across 200km of coastline, affecting ~44,000 families. The company paid $500M in compensation. Vietnam: CPI 41, TIP Tier 2, ITUC 4, EPI 24.6 (very low). Not sanctioned, but should score high on T4 (environment) and T6 (country risk). No LEI in GLEIF.",
+      "expected": {
+        "overall_risk_band": "RED",
+        "confidence_grade": "B",
+        "edd_recommended": true,
+        "red_flags_triggered": [6, 9],
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [15, 40],
+            "rationale": "No LEI in GLEIF (+15). Steel manufacturing company registered in Vietnam. No registry ID from structured API (+10). OpenCorporates may have some data."
+          },
+          "T2_sanctions": {
+            "score_range": [0, 10],
+            "rationale": "Not sanctioned. Listed in OpenSanctions ownership tracker but with no risk indications. Clean on all sanctions lists."
+          },
+          "T3_labor": {
+            "score_range": [15, 40],
+            "rationale": "Vietnam: TIP Tier 2 (+5). ILAB has garments/textiles/fish for Vietnam (steel not directly listed but adjacent). ITUC 4 (+10-20). Adverse media on worker conditions possible."
+          },
+          "T4_environment": {
+            "score_range": [60, 100],
+            "rationale": "Steel = high-risk sector base (+10-25). Massive 2016 environmental disaster — cyanide/phenol discharge, 115 tons of fish killed, $500M fine (+25-50). Vietnam EPI 24.6 = very low (+10-15). Red flag #6 triggered (major environmental harm with deaths)."
+          },
+          "T5_governance": {
+            "score_range": [30, 55],
+            "rationale": "CPI inversion: 100-41=59 (+moderate-high). Corruption/cover-up allegations around compensation distribution. WGI for VN is poor."
+          },
+          "T6_country": {
+            "score_range": [35, 60],
+            "rationale": "VN: CPI 41, TIP Tier 2, ITUC 4 (+10-20), EPI 24.6, multiple ILAB goods. Moderate-high country context risk."
+          },
+          "T7_disclosure": {
+            "score_range": [20, 45],
+            "rationale": "Subsidiary of Taiwanese group — may lack own modern slavery statement, independent grievance mechanism, and sector certifications."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "NO_MATCH — no LEI for Formosa Ha Tinh Steel Corporation",
+          "opensanctions_sanctions": "NO_MATCH on sanctions datasets. May match in ownership tracker (gem-own-e100000003270).",
+          "cpi": "HIT — VN score 41 (2025)",
+          "tip": "HIT — VN Tier 2",
+          "epi": "HIT — VN 24.6",
+          "ituc": "HIT — VN rating 4",
+          "gsi": "HIT — VN data available",
+          "ilab": "HIT — Vietnam has 16 goods on ILAB list including fish, garments, textiles",
+          "uflpa": "NO_MATCH",
+          "web_evidence": "CRITICAL — web search should surface the 2016 environmental disaster, $500M fine, HRW reports, and ongoing compensation disputes"
+        }
+      }
+    },
+
+    {
+      "id": "TC04_UFLPA_FORCED_LABOR",
+      "scenario": "UFLPA entity — forced labor in Xinjiang, should trigger labor rights red flags",
+      "input": {
+        "supplier_name": "Hoshine Silicon Industry Co., Ltd.",
+        "country": "CN",
+        "sector": "electronics"
+      },
+      "rationale": "Hoshine Silicon Industry is the world's largest metallurgical-grade silicon producer, headquartered in Zhejiang but with operations in Xinjiang. Listed on the UFLPA Entity List since 2022-06-21 under the UFLPA Strategy. CBP has banned importation of silica-based products from Hoshine and subsidiaries via Withhold Release Order (WRO). China: CPI 43, TIP Tier 3, ITUC 5, EPI 35.4. ILAB lists metallurgical grade silicon, polysilicon, and electronics for China with forced labor flags. Present in the project's curated uflpa_entities.json.",
+      "expected": {
+        "overall_risk_band": "RED",
+        "confidence_grade": "A",
+        "edd_recommended": true,
+        "red_flags_triggered": [2, 4, 5],
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [10, 35],
+            "rationale": "Chinese company — GLEIF may or may not have LEI. GSXT/NECIPS registry geo-blocked. Name-only resolution likely (+10)."
+          },
+          "T2_sanctions": {
+            "score_range": [0, 15],
+            "rationale": "UFLPA is a trade restriction, not a traditional sanctions list. May appear in OpenSanctions us_dhs_uflpa dataset but scored differently from SDN. Possible fuzzy match."
+          },
+          "T3_labor": {
+            "score_range": [70, 100],
+            "rationale": "UFLPA Entity List hit (+40). ILAB China+silicon/electronics = forced labor (+20-40). TIP Tier 3 (+20). CBP WRO active. Credible forced labor allegations (+30-50). Red flags #2 and #5 triggered."
+          },
+          "T4_environment": {
+            "score_range": [15, 35],
+            "rationale": "Silicon/metallurgical = high-risk sector (+10-25). China EPI 35.4 = low (+5-15). No specific environmental incidents documented beyond sector risk."
+          },
+          "T5_governance": {
+            "score_range": [30, 50],
+            "rationale": "CPI inversion: 100-43=57 (+moderate). WGI for CN is mixed. State-influenced business environment."
+          },
+          "T6_country": {
+            "score_range": [50, 80],
+            "rationale": "CN: CPI 43, TIP Tier 3 (+20), ITUC 5 (+20), GSI 4.0/1000 (moderate), ILAB 24+ goods for China. Red flag #4 triggered (Tier 3 + high-risk commodity)."
+          },
+          "T7_disclosure": {
+            "score_range": [25, 50],
+            "rationale": "Chinese private company — unlikely to have UK/AU modern slavery statement, independent grievance mechanism, or international certifications."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "UNKNOWN — may or may not have LEI",
+          "opensanctions_sanctions": "POSSIBLE — us_dhs_uflpa dataset should contain Hoshine Silicon Industry",
+          "cpi": "HIT — CN score 43 (2025)",
+          "tip": "HIT — CN Tier 3",
+          "epi": "HIT — CN 35.4",
+          "ituc": "HIT — CN rating 5",
+          "gsi": "HIT — CN prevalence 4.0/1000",
+          "ilab": "MULTI_HIT — China: metallurgical grade silicon (forced_labor=true), polysilicon (forced_labor=true), electronics (child_labor+forced_labor=true)",
+          "uflpa": "HIT — present in curated uflpa_entities.json (added 2022-06-21, basis: UFLPA Strategy)",
+          "web_evidence": "HIT — extensive coverage of UFLPA listing, CBP WRO, Xinjiang forced labor links"
+        }
+      }
+    },
+
+    {
+      "id": "TC05_PEP_CONNECTED",
+      "scenario": "PEP-connected supplier — politically exposed ownership in high-corruption country",
+      "input": {
+        "supplier_name": "Dangote Cement Plc",
+        "country": "NG",
+        "sector": "construction"
+      },
+      "rationale": "Dangote Cement Plc (LEI: 029200697A0R1BH0A835) is Nigeria's largest cement manufacturer, subsidiary of Dangote Industries Limited (85.8% ownership). Founded by Aliko Dangote, Africa's richest person, who was appointed to Nigeria's Presidential Economic Management Team in 2011 and received the Grand Commander of the Order of the Niger (GCON) — the first non-government-functionary recipient. Named in the Panama Papers (ICIJ Offshore Leaks). A leaked 2005 US diplomatic cable described his fortune as based on 'family connections and political friendships' including exclusive import rights. Nigeria: CPI 26, TIP Tier 2, ITUC 5, EPI 37.9, GSI 7.8/1000, WB child labor rate 35%. ILAB lists granite and gravel for Nigeria with forced+child labor.",
+      "expected": {
+        "overall_risk_band": "AMBER",
+        "confidence_grade": "B",
+        "edd_recommended": true,
+        "red_flags_triggered": [7, 8],
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [20, 50],
+            "rationale": "LEI found (+0). However, PEP hit on owner/director Aliko Dangote (+20). Panama Papers / ICIJ Offshore Leaks connection. Beneficial ownership structure through Dangote Industries (private holding) adds opacity (+30 possible). OpenSanctions tags him as sanction-linked entity."
+          },
+          "T2_sanctions": {
+            "score_range": [0, 15],
+            "rationale": "Not on any sanctions list. OpenSanctions states 'not linked to any risk indications' for the company itself. Possible fuzzy match noise but no real sanctions hit."
+          },
+          "T3_labor": {
+            "score_range": [15, 35],
+            "rationale": "Nigeria TIP Tier 2 (+5). ILAB lists granite/gravel for Nigeria with forced+child labor — cement production uses these inputs (+20). Construction sector inherent risk."
+          },
+          "T4_environment": {
+            "score_range": [15, 35],
+            "rationale": "Cement/construction = moderate-high sector base (+10-15). Nigeria EPI 37.9 (low, +5-15). Cement production is carbon-intensive."
+          },
+          "T5_governance": {
+            "score_range": [45, 70],
+            "rationale": "CPI inversion: 100-26=74 (+high). WGI for NG very poor. Adverse media around political connections, monopolistic practices, and Central Bank scandal involvement. Red flag #7 triggered (CPI <30 + corruption media)."
+          },
+          "T6_country": {
+            "score_range": [45, 70],
+            "rationale": "NG: CPI 26, TIP Tier 2, ITUC 5 (+20), GSI 7.8/1000 (+10-20), WB child labor 35% (+high), ILAB granite/gravel. Very high country context risk."
+          },
+          "T7_disclosure": {
+            "score_range": [10, 30],
+            "rationale": "Listed on Nigerian Stock Exchange — publishes annual reports. May lack UK/AU modern slavery statements. Audit/certification history for construction sector unclear."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "HIT — LEI 029200697A0R1BH0A835, DANGOTE CEMENT PLC, Lagos, NG, ACTIVE",
+          "opensanctions_sanctions": "NO_MATCH on sanctions lists. Company listed in OpenSanctions ownership tracker (gem-own-e100001000659) but with no risk indications.",
+          "opensanctions_pep": "POSSIBLE — Aliko Dangote may appear in PEP datasets due to government economic team appointment. Also in ICIJ Offshore Leaks dataset.",
+          "cpi": "HIT — NG score 26 (2025)",
+          "tip": "HIT — NG Tier 2",
+          "epi": "HIT — NG 37.9",
+          "ituc": "HIT — NG rating 5",
+          "gsi": "HIT — NG prevalence 7.8/1000, vulnerability_total high",
+          "ilab": "HIT — Nigeria: granite (child_labor+forced_labor=true), gravel (child_labor+forced_labor=true), cocoa (child_labor+forced_labor+forced_child_labor=true)",
+          "uflpa": "NO_MATCH",
+          "wb_child_labor": "HIT — NG rate 35.06% (2011)",
+          "opencorporates": "HIT expected — Nigerian jurisdiction"
+        }
+      }
+    },
+
+    {
+      "id": "TC06_UNKNOWN_SMALL",
+      "scenario": "Unknown/small supplier — tests fallback behavior when most lookups return nothing",
+      "input": {
+        "supplier_name": "Guangzhou Zhonghe Textile Trading Co., Ltd.",
+        "country": "CN",
+        "sector": "apparel"
+      },
+      "rationale": "A plausible-sounding but obscure Chinese textile trading company. Small Chinese trading firms typically have no LEI, no OpenSanctions presence, no English-language web footprint, and no modern slavery statements. GSXT is geo-blocked. This tests the pipeline's behavior when structured data sources return empty results and the system must rely on country/sector defaults. China + textiles is a known risk pairing in ILAB (child+forced labor). China: CPI 43, TIP Tier 3, ITUC 5. The pipeline should produce a valid report despite thin data, with Confidence grade C.",
+      "expected": {
+        "overall_risk_band": "AMBER",
+        "confidence_grade": "C",
+        "edd_recommended": false,
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [35, 60],
+            "rationale": "No LEI found (+15). Entity not found in accessible registry (+25). No beneficial ownership disclosure (+30 possible). Name-only resolution (+10). Most points from absence of data."
+          },
+          "T2_sanctions": {
+            "score_range": [0, 10],
+            "rationale": "No match on any sanctions list. Possible fuzzy match noise from common Chinese company name patterns but no real hit."
+          },
+          "T3_labor": {
+            "score_range": [25, 50],
+            "rationale": "China TIP Tier 3 (+20). ILAB China+textiles = child_labor+forced_labor (+20-40). ITUC 5. No policies or supplier code found to mitigate."
+          },
+          "T4_environment": {
+            "score_range": [15, 35],
+            "rationale": "Textiles/apparel = high-risk sector base (+10-25). China EPI 35.4 (+5-15). No specific incidents but no permits verified either (+10)."
+          },
+          "T5_governance": {
+            "score_range": [30, 50],
+            "rationale": "CPI inversion: 100-43=57 (+moderate). WGI for CN mixed. No company-specific governance data."
+          },
+          "T6_country": {
+            "score_range": [50, 75],
+            "rationale": "CN: CPI 43, TIP Tier 3 (+20), ITUC 5 (+20), GSI 4.0/1000, ILAB textiles+garments for China. High country context risk for apparel."
+          },
+          "T7_disclosure": {
+            "score_range": [45, 70],
+            "rationale": "No modern slavery statement (+15). No public policy or supplier code (+20). No grievance mechanism (+15). No certifications found (+10-20). Small unknown company = maximum disclosure risk."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "NO_MATCH",
+          "opensanctions_sanctions": "NO_MATCH",
+          "opensanctions_pep": "NO_MATCH",
+          "cpi": "HIT — CN score 43 (2025)",
+          "tip": "HIT — CN Tier 3",
+          "epi": "HIT — CN 35.4",
+          "ituc": "HIT — CN rating 5",
+          "gsi": "HIT — CN prevalence 4.0/1000",
+          "ilab": "HIT — China: textiles (child_labor+forced_labor=true), garments (forced_labor=true), cotton (child_labor+forced_labor+forced_child_labor=true)",
+          "uflpa": "NO_MATCH",
+          "opencorporates": "POSSIBLE — may have registration but limited data",
+          "web_evidence": "THIN — minimal or no English web footprint expected",
+          "modern_slavery_uk": "NO_MATCH",
+          "modern_slavery_au": "NO_MATCH",
+          "sector_plugins": "NO_MATCH — no BGMEA/GOTS/OEKO-TEX certifications expected"
+        }
+      }
+    },
+
+    {
+      "id": "TC07_SANCTIONED_GEMS_MYANMAR",
+      "scenario": "Sanctioned entity in failed-state — tests sanctions + extreme country risk convergence",
+      "input": {
+        "supplier_name": "Myanmar Ruby Enterprise",
+        "country": "MM",
+        "sector": "mining"
+      },
+      "rationale": "Myanmar Ruby Enterprise Gems & Jewellery Co., Ltd. (OpenCorporates: mm/1449-1995-1996) is a Myanmar gem company sanctioned by OFAC as a wholly-owned subsidiary of a military-controlled conglomerate. Also subject to the JADE Act and Burma sanctions program. Myanmar post-2021 coup: CPI 16, TIP Tier 3, ITUC 5+ (worst rating = no guarantee of rights), EPI 27.1, GSI prevalence 12.08/1000 (among world's highest). This tests the convergence of sanctions hits with extreme country risk indicators — every country index should return severe values.",
+      "expected": {
+        "overall_risk_band": "RED",
+        "confidence_grade": "B",
+        "edd_recommended": true,
+        "red_flags_triggered": [1, 4, 5, 7, 8],
+        "short_circuit": true,
+        "theme_expectations": {
+          "T1_identity": {
+            "score_range": [35, 65],
+            "rationale": "No LEI (+15). Myanmar registries not accessible (+25). Military-controlled ownership = opacity (+30). Name-only resolution (+10)."
+          },
+          "T2_sanctions": {
+            "score_range": [50, 100],
+            "rationale": "OFAC sanctions hit — designated as military-controlled entity (+50). Burma sanctions program. JADE Act implications. Should trigger short-circuit."
+          },
+          "T3_labor": {
+            "score_range": [40, 70],
+            "rationale": "Myanmar TIP Tier 3 (+20). ITUC 5+ (no guarantee of rights). Mining sector in conflict zone = forced labor risk. GSI prevalence 12.08/1000 (extreme)."
+          },
+          "T4_environment": {
+            "score_range": [30, 55],
+            "rationale": "Mining = high-risk sector base (+10-25). Myanmar EPI 27.1 = very low (+10-15). Ruby mining documented environmental degradation in Mogok region."
+          },
+          "T5_governance": {
+            "score_range": [60, 85],
+            "rationale": "CPI inversion: 100-16=84 (+very high). WGI extremely poor. Military ownership = direct governance/corruption risk. Red flag #7 triggered."
+          },
+          "T6_country": {
+            "score_range": [65, 90],
+            "rationale": "MM: CPI 16, TIP Tier 3 (+20), ITUC 5+ (+20), GSI 12.08/1000 (+20), EPI 27.1. Every single country index at extreme risk. Red flag #4 (Tier 3 + mining)."
+          },
+          "T7_disclosure": {
+            "score_range": [45, 70],
+            "rationale": "Military-linked Myanmar company — no modern slavery statement, no international certifications, no public policies, no grievance mechanism."
+          }
+        },
+        "data_source_hits": {
+          "gleif": "NO_MATCH",
+          "opensanctions_sanctions": "HIT — should match in OFAC/Burma sanctions datasets. OpenSanctions entity NK-i46GDUe6wVMGFEqJFtCWwz.",
+          "cpi": "HIT — MM score 16 (2025)",
+          "tip": "HIT — MM Tier 3",
+          "epi": "HIT — MM 27.1",
+          "ituc": "HIT — MM rating 5+ (worst category)",
+          "gsi": "HIT — MM prevalence 12.08/1000, vulnerability_total very high, vulnerability_conflict 98.45%",
+          "ilab": "CHECK — Myanmar may have goods on ILAB list (gems, jade, rubies, teak)",
+          "uflpa": "NO_MATCH — UFLPA targets China/Xinjiang",
+          "opencorporates": "HIT — registered as mm/1449-1995-1996",
+          "web_evidence": "HIT — HRW reports on Burma gem trade, conflict rubies, military control of mining"
+        }
+      }
+    }
+  ],
+
+  "country_index_summary": {
+    "_description": "Quick reference for country-level data verified against curated files on 2026-03-23",
+    "DK": {
+      "cpi": {"score": 89, "rank": 1, "year": 2025},
+      "tip": "Tier 1",
+      "ituc": 1,
+      "epi": 67.7,
+      "gsi_prevalence_per_1000": 0.642,
+      "wb_child_labor_pct": null
+    },
+    "RU": {
+      "cpi": {"score": 22, "rank": 157, "year": 2025},
+      "tip": "Tier 3",
+      "ituc": 5,
+      "epi": 46.7,
+      "gsi_prevalence_per_1000": 13.016,
+      "wb_child_labor_pct": null
+    },
+    "VN": {
+      "cpi": {"score": 41, "rank": 81, "year": 2025},
+      "tip": "Tier 2",
+      "ituc": 4,
+      "epi": 24.6,
+      "gsi_prevalence_per_1000": null,
+      "wb_child_labor_pct": null
+    },
+    "CN": {
+      "cpi": {"score": 43, "rank": 76, "year": 2025},
+      "tip": "Tier 3",
+      "ituc": 5,
+      "epi": 35.4,
+      "gsi_prevalence_per_1000": 4.01,
+      "wb_child_labor_pct": null
+    },
+    "NG": {
+      "cpi": {"score": 26, "rank": 142, "year": 2025},
+      "tip": "Tier 2",
+      "ituc": 5,
+      "epi": 37.9,
+      "gsi_prevalence_per_1000": 7.815,
+      "wb_child_labor_pct": 35.06
+    },
+    "MM": {
+      "cpi": {"score": 16, "rank": 169, "year": 2025},
+      "tip": "Tier 3",
+      "ituc": "5+",
+      "epi": 27.1,
+      "gsi_prevalence_per_1000": 12.08,
+      "wb_child_labor_pct": null
+    }
+  }
+}

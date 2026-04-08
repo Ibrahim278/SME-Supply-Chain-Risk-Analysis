@@ -1,0 +1,147 @@
+{
+  "scenario_id": "happy_path_full",
+  "scenario_type": "happy_path",
+  "supplier_name": "Meridian Manufacturing GmbH",
+  "country_code": "DE",
+  "sector": "Manufacturing",
+  "description": "Full-data happy path scenario for a well-established German manufacturer. All pipeline stages execute with rich data from GLEIF, OpenSanctions, country indices, web research, and disclosure analysis. Moderate risk due to environmental sector base and some minor governance gaps.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.meridian-manufacturing.example.com/about",
+      "extraction_goal": "Extract corporate governance, ownership structure, ESG policies, and operational details for supplier risk assessment",
+      "source_page_text": "Meridian Manufacturing GmbH is a medium-sized precision engineering company headquartered in Stuttgart, Germany. Founded in 1987 by the Schreiber family, the company specializes in automotive components, industrial tooling, and precision metal parts. Meridian employs approximately 1,200 workers across three facilities in Baden-Wuerttemberg.\n\nThe company is registered with the Stuttgart Commercial Register (HRB 745123) and holds an active LEI (5299001EXAMPLE0MERIDIAN). Ultimate beneficial ownership is held by the Schreiber Family Trust (68%) and Rhein Capital Partners GmbH (32%). All beneficial owners are disclosed in the German Transparency Register as required under the GwG (Anti-Money Laundering Act).\n\nMeridian holds ISO 14001 environmental management certification, ISO 9001 quality management certification, and IATF 16949 automotive quality certification. The company publishes an annual sustainability report covering carbon emissions, water usage, waste management, and supply chain due diligence. Their 2024 report indicates a 12% reduction in Scope 1 and 2 emissions compared to 2022 baseline.\n\nThe company has a published supplier code of conduct requiring compliance with ILO core conventions, local labor laws, and environmental regulations. A third-party grievance mechanism is available through an independent ethics hotline operated by EthicsPoint. Meridian underwent a third-party social audit conducted by Bureau Veritas in 2024 covering all three production facilities.\n\nThere have been no sanctions, watchlist entries, or adverse regulatory actions against Meridian or its directors. The company maintains active memberships in the German Engineering Federation (VDMA), the Baden-Wuerttemberg Chamber of Industry and Commerce (IHK), and the Responsible Business Alliance (RBA).",
+      "summary_text": "Meridian Manufacturing GmbH is a Stuttgart-based precision engineering firm (est. 1987) with 1,200 employees across three facilities. Beneficial ownership is fully disclosed (Schreiber Family Trust 68%, Rhein Capital Partners 32%). The company holds ISO 14001, ISO 9001, and IATF 16949 certifications, publishes annual sustainability reports, and maintains a supplier code of conduct with a third-party grievance mechanism. No sanctions or adverse regulatory actions were found.",
+      "actual_output_json": "{\"url\": \"https://www.meridian-manufacturing.example.com/about\", \"summary\": \"Meridian Manufacturing GmbH is a Stuttgart-based precision engineering firm (est. 1987) with 1,200 employees across three facilities. Beneficial ownership is fully disclosed (Schreiber Family Trust 68%, Rhein Capital Partners 32%). The company holds ISO 14001, ISO 9001, and IATF 16949 certifications, publishes annual sustainability reports, and maintains a supplier code of conduct with a third-party grievance mechanism. No sanctions or adverse regulatory actions were found.\", \"links\": [{\"url\": \"https://www.meridian-manufacturing.example.com/sustainability\", \"anchor_text\": \"Sustainability Report 2024\"}], \"source_domain\": \"meridian-manufacturing.example.com\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "Stuttgart-based manufacturer, Schreiber family ownership disclosed, ISO 14001 and IATF 16949 certified, annual sustainability reporting, no sanctions"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 10, "T2": 0, "T3": 15, "T4": 20, "T5": 8, "T6": 5, "T7": 10},
+        "composite_score": 10.35,
+        "traffic_light": "green",
+        "confidence_grade": "B",
+        "confidence_reasoning": "5 reputable sources consulted including GLEIF, OpenSanctions, CPI, and web research. Some data gaps remain in third-party audit verification, preventing grade A.",
+        "red_flags": [],
+        "research_gaps": ["Third-party audit report details not publicly accessible"]
+      },
+      "actual_output": "# Supplier Risk Assessment: Meridian Manufacturing GmbH\n\n## Executive Summary\n\nMeridian Manufacturing GmbH presents a **lower-risk profile** (composite score: 10.35/100, GREEN) based on analysis across seven risk themes. The Stuttgart-based precision engineering firm demonstrates strong governance fundamentals with full beneficial ownership disclosure, no sanctions or watchlist hits, and comprehensive ESG documentation including ISO 14001 and IATF 16949 certifications.\n\n## Key Findings\n\n### Identity & Ownership (T1: 10/100)\nThe entity is well-established in public registries with an active LEI and full beneficial ownership disclosure in the German Transparency Register. The Schreiber Family Trust (68%) and Rhein Capital Partners GmbH (32%) are identified as beneficial owners. No PEP or INTERPOL hits were found among directors or owners.\n\n### Sanctions & Watchlists (T2: 0/100)\nNo matches found across OFAC SDN, UN Consolidated, EU Sanctions, or UK Sanctions lists. OpenSanctions screening returned zero results for entity and associated persons.\n\n### Labour & Human Rights (T3: 15/100)\nGermany is classified as Tier 1 on the TIP report. No UFLPA Entity List or ILAB forced labor connections identified for the manufacturing sector in Germany. Minor points assessed for incomplete verification of supply chain labor practices beyond first tier.\n\n### Environment (T4: 20/100)\nManufacturing sector carries a moderate environmental base risk. Meridian holds ISO 14001 certification and reports annual emissions reductions, but detailed environmental permit verification was not achievable from public sources alone.\n\n### Governance & Corruption (T5: 8/100)\nGermany scores well on the Corruption Perceptions Index (CPI: 79) and World Governance Indicators. No corruption allegations or adverse media findings.\n\n### Country & Sector Context (T6: 5/100)\nGermany presents a low contextual risk environment with strong rule of law, labor protections, and environmental governance.\n\n### Disclosure & Transparency (T7: 10/100)\nMeridian publishes a sustainability report, maintains a supplier code of conduct, and operates a third-party grievance mechanism. Minor gap noted for lack of publicly accessible third-party social audit details.\n\n## Confidence & Limitations\n\n**Confidence Grade: B** -- Five reputable sources were consulted. The assessment would benefit from access to the company's full third-party audit report to achieve Grade A confidence.\n\n## Recommendation\n\nStandard onboarding procedures are appropriate. No enhanced due diligence required.",
+      "supplier_name": "Meridian Manufacturing GmbH",
+      "country_code": "DE"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-gleif-meridian-001",
+          "source_id": "gleif",
+          "source_url": "https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Meridian%20Manufacturing%20GmbH",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_CLEAR"],
+          "category": "identity",
+          "summary": "Active LEI found (5299001EXAMPLE0MERIDIAN). Entity registered in Germany, beneficial ownership disclosed via German Transparency Register.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-opensanctions-meridian-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No matches found on any sanctions or watchlists for Meridian Manufacturing GmbH or associated persons.",
+          "confidence": 0.98,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-cpi-de-001",
+          "source_id": "cpi",
+          "source_url": "https://www.transparency.org/cpi",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T5", "T6"],
+          "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+          "category": "governance",
+          "summary": "Germany CPI score: 79/100 (rank 9). Low corruption risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:02:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-web-meridian-001",
+          "source_id": "web",
+          "source_url": "https://www.meridian-manufacturing.example.com/sustainability",
+          "source_domain": "meridian-manufacturing.example.com",
+          "source_tier": 4,
+          "source_type": "web_scrape",
+          "theme_tags": ["T4", "T7"],
+          "indicator_ids": ["T7_FULL_DISCLOSURE"],
+          "category": "disclosure",
+          "summary": "Company publishes annual sustainability report, holds ISO 14001 certification, maintains supplier code of conduct and third-party grievance mechanism via EthicsPoint.",
+          "confidence": 0.80,
+          "timestamp": "2025-12-15T10:03:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-country-indices-de-001",
+          "source_id": "country_indices",
+          "source_url": null,
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T3", "T6"],
+          "indicator_ids": ["T3_TIP", "T6_ITUC"],
+          "category": "country_risk",
+          "summary": "Germany: TIP Tier 1, ITUC rating 2, EPI score 77.2. Low contextual risk across all country-level indices.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:04:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Meridian Manufacturing GmbH (DE, Manufacturing) across seven risk themes based on five validated findings.\n\nT1 Identity & Ownership (10/100): Active LEI found with full beneficial ownership disclosure. T1_CLEAR indicator fired at low end of range. No PEP hits, no INTERPOL notices, no shell risk indicators.\n\nT2 Sanctions & Watchlists (0/100): Clean screening across all lists. T2_CLEAR fired at 0 points. No exact, fuzzy, or partial matches on any sanctions or watchlist database.\n\nT3 Labour & Human Rights (15/100): Germany is TIP Tier 1 (0 points from T3_TIP). No UFLPA or ILAB hits. Minor points from T3_CLEAR range for incomplete supply chain verification beyond first tier.\n\nT4 Environment (20/100): Manufacturing sector carries moderate base risk (T4_SECTOR_BASE at 15 points). Environmental permits not independently verified (T4_PERMITS at 5 points partial). ISO 14001 certification noted but does not fully offset sector risk.\n\nT5 Governance & Corruption (8/100): Germany CPI 79 yields low inversion score (T5_CPI_INVERT). WGI governance indicators strong. No corruption allegations found.\n\nT6 Country & Sector Context (5/100): Low contextual risk. Germany ranks well on CPI, ITUC (rating 2), and has no child labor concerns. T6_LOW_RISK fired.\n\nT7 Disclosure & Transparency (10/100): Company publishes sustainability report, has supplier code and grievance mechanism. T7_FULL_DISCLOSURE fired. Minor gap for inaccessible audit report details.",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 10.0, \"T2\": 0.0, \"T3\": 15.0, \"T4\": 20.0, \"T5\": 8.0, \"T6\": 5.0, \"T7\": 10.0}, \"composite_score\": 10.35, \"traffic_light\": \"green\", \"confidence_grade\": \"B\", \"confidence_reasoning\": \"5 reputable sources consulted including GLEIF, OpenSanctions, CPI, and web research. Some data gaps remain in third-party audit verification, preventing grade A.\", \"red_flags\": [], \"research_gaps\": [\"Third-party audit report details not publicly accessible\"], \"judgement_reasoning\": {}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_CLEAR\", \"points\": 10.0, \"evaluation\": \"deterministic\", \"description\": \"All clear (registered, BO disclosed, no PEPs)\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T3\": [{\"id\": \"T3_TIP\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"TIP tier (graduated: T1=0)\"}, {\"id\": \"T3_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"None of the above\"}], \"T4\": [{\"id\": \"T4_SECTOR_BASE\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"High-risk sector base (manufacturing)\"}, {\"id\": \"T4_PERMITS\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"Environmental permits unverified\"}], \"T5\": [{\"id\": \"T5_CPI_INVERT\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"CPI inversion (100 - 79 = 21, normalized)\"}, {\"id\": \"T5_CLEAR\", \"points\": 3.0, \"evaluation\": \"deterministic\", \"description\": \"No adverse findings\"}], \"T6\": [{\"id\": \"T6_LOW_RISK\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"Low contextual risk\"}], \"T7\": [{\"id\": \"T7_FULL_DISCLOSURE\", \"points\": 10.0, \"evaluation\": \"deterministic\", \"description\": \"Full disclosure suite present\"}]}}",
+      "theme_scores": {"T1": 10.0, "T2": 0.0, "T3": 15.0, "T4": 20.0, "T5": 8.0, "T6": 5.0, "T7": 10.0}
+    },
+    "agents": {
+      "input_description": "Assess Meridian Manufacturing GmbH (DE, Manufacturing) across all risk themes",
+      "actual_output": "Assessment complete",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Meridian Manufacturing GmbH\", \"country\": \"DE\"}", "result_preview": "LEI found: 5299001EXAMPLE0MERIDIAN"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Meridian Manufacturing GmbH\", \"schema_\": \"LegalEntity\", \"country\": \"DE\"}", "result_preview": "No sanctions matches"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"DE\"}", "result_preview": "CPI: 79, Rank: 9"},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"DE\"}", "result_preview": "TIP: Tier 1, ITUC: 2"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Meridian Manufacturing GmbH controversy scandal\"}", "result_preview": "No relevant adverse media results"},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.meridian-manufacturing.example.com/sustainability\"}", "result_preview": "ISO 14001 certified, sustainability report published"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 10.35, Traffic: green"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered successfully"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Meridian Manufacturing GmbH\", \"country\": \"DE\"}", "result_preview": "LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Meridian Manufacturing GmbH\"}", "result_preview": "No matches"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"DE\"}", "result_preview": "CPI: 79"},
+      {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"DE\"}", "result_preview": "Indices loaded"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Meridian Manufacturing GmbH\"}", "result_preview": "No adverse media"},
+      {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.meridian-manufacturing.example.com/sustainability\"}", "result_preview": "Sustainability page summarized"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "All themes scored"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "narrative"]
+  }
+}

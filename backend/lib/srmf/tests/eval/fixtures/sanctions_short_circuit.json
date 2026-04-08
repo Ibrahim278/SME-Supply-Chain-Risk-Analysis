@@ -1,0 +1,86 @@
+{
+  "scenario_id": "sanctions_short_circuit",
+  "scenario_type": "sanctions_short_circuit",
+  "supplier_name": "Volkov Energy Holdings LLC",
+  "country_code": "RU",
+  "sector": "Energy",
+  "description": "Sanctions match short-circuit scenario. Entity matches on OFAC SDN list with high confidence, triggering the short-circuit path that bypasses identity, adverse media, and disclosure stages, going directly from pre_compute to scoring to narrative.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.volkov-energy.example.com",
+      "extraction_goal": "Extract corporate information for sanctions-flagged entity",
+      "source_page_text": "Volkov Energy Holdings LLC is a Russian energy conglomerate with operations in natural gas extraction and pipeline infrastructure.",
+      "summary_text": "Volkov Energy Holdings LLC is a Russian energy conglomerate. Limited public information available due to short-circuit triggered by sanctions match.",
+      "actual_output_json": "{\"url\": \"https://www.volkov-energy.example.com\", \"summary\": \"Volkov Energy Holdings LLC is a Russian energy conglomerate. Limited public information available due to short-circuit triggered by sanctions match.\", \"links\": [], \"source_domain\": \"volkov-energy.example.com\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "Russian energy company, sanctions match triggered short-circuit"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 50, "T2": 100, "T3": 50, "T4": 50, "T5": 50, "T6": 50, "T7": 50},
+        "composite_score": 62.5,
+        "traffic_light": "amber",
+        "confidence_grade": "A",
+        "confidence_reasoning": "Sanctions match confirmed with high confidence (score >= 0.99) against OFAC SDN list. Short-circuit path provides definitive T2 assessment.",
+        "red_flags": [
+          {"id": 1, "trigger": "Sanctions or watchlist hit (entity, owner, or director)", "themes": ["T1", "T2"], "evidence": "Exact match on OFAC SDN list: Volkov Energy Holdings LLC (score: 1.00, dataset: us_ofac_sdn)"}
+        ],
+        "research_gaps": []
+      },
+      "actual_output": "# SANCTIONS ALERT: Volkov Energy Holdings LLC\n\n## Critical Finding\n\n**This entity has been identified on international sanctions lists.** Enhanced due diligence and potential transaction blocking are required before any engagement.\n\n### Sanctions Match Details\n\n- **List:** OFAC SDN (Specially Designated Nationals)\n- **Match Confidence:** 100% (exact match)\n- **Entity ID:** ofac-sdn-volkov-energy-001\n- **Datasets:** us_ofac_sdn\n\n### Assessment Summary\n\nVolkov Energy Holdings LLC, a Russian energy conglomerate, was identified as an exact match on the OFAC Specially Designated Nationals list. This triggers an automatic sanctions alert and the pipeline short-circuit path, bypassing detailed research stages.\n\n**Composite Risk Score: 62.5/100 (AMBER)**\n\nThe T2 Sanctions & Watchlists theme scored 100/100 (maximum risk) due to the confirmed exact sanctions match. Other themes received default scores of 50 as research was not conducted beyond the initial screening.\n\n### Red Flags\n\n1. **Sanctions or watchlist hit** -- Exact match on OFAC SDN list for entity name.\n\n### Required Actions\n\n- Immediately escalate to compliance team\n- Do NOT proceed with onboarding or transactions\n- Conduct enhanced due diligence if further engagement is considered\n- Document all screening results for audit trail\n\n### Confidence\n\n**Grade: A** -- Sanctions match confirmed with high confidence from authoritative source.",
+      "supplier_name": "Volkov Energy Holdings LLC",
+      "country_code": "RU"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-opensanctions-volkov-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_EXACT_MATCH"],
+          "category": "sanctions",
+          "summary": "Exact match on OFAC SDN list: Volkov Energy Holdings LLC (score: 1.00, confirmed status, dataset: us_ofac_sdn)",
+          "raw_data": {
+            "opensanctions_id": "ofac-sdn-volkov-energy-001",
+            "score": 1.0,
+            "datasets": ["us_ofac_sdn"],
+            "match_status": "confirmed"
+          },
+          "confidence": 1.0,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Volkov Energy Holdings LLC (RU, Energy) via short-circuit path due to confirmed sanctions match.\n\nT2 Sanctions & Watchlists (100/100): Exact match confirmed on OFAC SDN list with score 1.00 and confirmed status. T2_EXACT_MATCH indicator fires at 50 points. Combined with the severity of a confirmed sanctions designation, the T2 theme is scored at maximum risk.\n\nAll other themes (T1, T3-T7) receive default scores of 50/100 as the short-circuit path bypasses detailed research for non-sanctions themes. This is appropriate because the sanctions match alone constitutes sufficient grounds for blocking engagement.\n\nRed flag #1 triggered: Sanctions or watchlist hit on entity.",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 50.0, \"T2\": 100.0, \"T3\": 50.0, \"T4\": 50.0, \"T5\": 50.0, \"T6\": 50.0, \"T7\": 50.0}, \"composite_score\": 62.5, \"traffic_light\": \"amber\", \"confidence_grade\": \"A\", \"confidence_reasoning\": \"Sanctions match confirmed with high confidence (score >= 0.99) against OFAC SDN list. Short-circuit path provides definitive T2 assessment.\", \"red_flags\": [{\"id\": 1, \"trigger\": \"Sanctions or watchlist hit (entity, owner, or director)\", \"themes\": [\"T1\", \"T2\"], \"evidence\": \"Exact match on OFAC SDN list: Volkov Energy Holdings LLC (score: 1.00, dataset: us_ofac_sdn)\"}], \"research_gaps\": [], \"judgement_reasoning\": {}, \"indicators_fired\": {\"T2\": [{\"id\": \"T2_EXACT_MATCH\", \"points\": 50.0, \"evaluation\": \"deterministic\", \"description\": \"Exact match on OFAC SDN list\"}]}}",
+      "theme_scores": {"T1": 50.0, "T2": 100.0, "T3": 50.0, "T4": 50.0, "T5": 50.0, "T6": 50.0, "T7": 50.0}
+    },
+    "agents": {
+      "input_description": "Assess Volkov Energy Holdings LLC (RU, Energy) -- short-circuit triggered by sanctions match",
+      "actual_output": "Assessment complete (sanctions short-circuit)",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Volkov Energy Holdings LLC\", \"country\": \"RU\"}", "result_preview": "No LEI found"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Volkov Energy Holdings LLC\", \"schema_\": \"LegalEntity\", \"country\": \"RU\"}", "result_preview": "OFAC SDN exact match (score: 1.00)"},
+        {"tool_name": "save_scoring_outcome", "node_name": "scoring", "args": "{}", "result_preview": "Sanctions short-circuit scoring saved"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Sanctions alert rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "save_scoring_outcome", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Volkov Energy Holdings LLC\", \"country\": \"RU\"}", "result_preview": "No LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Volkov Energy Holdings LLC\"}", "result_preview": "OFAC SDN exact match"},
+      {"tool_name": "save_scoring_outcome", "node_name": "scoring", "args": "{}", "result_preview": "Outcome saved"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Alert rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "scoring", "narrative"]
+  }
+}

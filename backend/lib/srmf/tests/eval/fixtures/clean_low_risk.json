@@ -1,0 +1,164 @@
+{
+  "scenario_id": "clean_low_risk",
+  "scenario_type": "clean_low_risk",
+  "supplier_name": "Nordic SafeGuard Systems AB",
+  "country_code": "SE",
+  "sector": "Safety Equipment",
+  "description": "Clean low-risk supplier scenario for a Swedish safety equipment manufacturer. Sweden ranks among the highest globally on governance, corruption, and labor rights indices. The company has strong identity transparency, no sanctions hits, and reasonable disclosure for its size. No red flags, no research gaps, resulting in a green traffic light with high confidence.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.nordic-safeguard.example.se/about",
+      "extraction_goal": "Extract corporate governance, ownership, product safety certifications, and ESG documentation for a Swedish safety equipment manufacturer",
+      "source_page_text": "Nordic SafeGuard Systems AB is a Swedish manufacturer of personal protective equipment (PPE) and industrial safety systems headquartered in Gothenburg. Founded in 2003, the company employs 380 people at its main facility in Gothenburg and a distribution center in Malmo.\n\nThe company is registered with Bolagsverket (Swedish Companies Registration Office) under registration number 556789-0123. An active LEI is maintained. The company is privately held by its founders Erik Lindqvist (60%) and Anna Bergstrom (40%), both disclosed as beneficial owners through the Swedish ownership register.\n\nNordic SafeGuard holds CE marking for all PPE products, ISO 9001 quality management certification, and ISO 14001 environmental management certification. Products are tested and certified by SP Technical Research Institute of Sweden. The company is a member of the Swedish Personal Protective Equipment Association (SFSE).\n\nThe company publishes a sustainability page on its website covering environmental commitments, workplace safety statistics, and supplier requirements. While not required to publish a modern slavery statement under Swedish law, the company references ILO conventions in its procurement guidelines. An employee handbook outlines internal grievance procedures.",
+      "summary_text": "Nordic SafeGuard Systems AB is a Gothenburg-based PPE and safety systems manufacturer with 380 employees. Registered with Bolagsverket, active LEI maintained. Owned by founders Erik Lindqvist (60%) and Anna Bergstrom (40%), both disclosed. CE-marked products, ISO 9001 and ISO 14001 certified, SP-tested. Sustainability page published, ILO referenced in procurement, internal grievance procedures in place.",
+      "actual_output_json": "{\"url\": \"https://www.nordic-safeguard.example.se/about\", \"summary\": \"Nordic SafeGuard Systems AB is a Gothenburg-based PPE and safety systems manufacturer with 380 employees. Registered with Bolagsverket, active LEI maintained. Owned by founders Erik Lindqvist (60%) and Anna Bergstrom (40%), both disclosed. CE-marked products, ISO 9001 and ISO 14001 certified, SP-tested. Sustainability page published, ILO referenced in procurement, internal grievance procedures in place.\", \"links\": [{\"url\": \"https://www.nordic-safeguard.example.se/sustainability\", \"anchor_text\": \"Sustainability\"}], \"source_domain\": \"nordic-safeguard.example.se\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "Swedish safety equipment manufacturer, founder-owned with full disclosure, ISO 9001/14001, CE certified, sustainability page, ILO procurement reference"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 5, "T2": 0, "T3": 5, "T4": 10, "T5": 2, "T6": 2, "T7": 10},
+        "composite_score": 5.15,
+        "traffic_light": "green",
+        "confidence_grade": "A",
+        "confidence_reasoning": "6 reputable sources consulted including GLEIF, OpenSanctions, CPI, country indices, and web research. Sweden provides excellent data availability. All major data points verified. No gaps.",
+        "red_flags": [],
+        "research_gaps": []
+      },
+      "actual_output": "# Supplier Risk Assessment: Nordic SafeGuard Systems AB\n\n## Executive Summary\n\nNordic SafeGuard Systems AB presents a **very low risk profile** (composite score: 5.15/100, GREEN) with high confidence (Grade A). The Gothenburg-based safety equipment manufacturer benefits from Sweden's excellent governance environment and demonstrates strong identity transparency with full beneficial ownership disclosure, clean sanctions screening, and appropriate product and environmental certifications for its sector and size.\n\n## Key Findings\n\n### Identity & Ownership (T1: 5/100)\nRegistered with Bolagsverket with active LEI. Beneficial ownership fully disclosed: Erik Lindqvist (60%) and Anna Bergstrom (40%). Both founders screened with no PEP or INTERPOL hits. T1_CLEAR fired at minimum.\n\n### Sanctions & Watchlists (T2: 0/100)\nClean screening across all databases. No matches for entity or associated persons. T2_CLEAR at 0 points.\n\n### Labour & Human Rights (T3: 5/100)\nSweden is TIP Tier 1 (T3_TIP: 0). No ILAB, UFLPA, or forced labor concerns for safety equipment sector in Sweden. ILO conventions referenced in procurement guidelines. Minimal residual T3_CLEAR points.\n\n### Environment (T4: 10/100)\nManufacturing sector carries moderate base risk (T4_SECTOR_BASE: 10). ISO 14001 certification demonstrates environmental management. No environmental incidents. Low-risk sector (safety equipment, not extractive).\n\n### Governance & Corruption (T5: 2/100)\nSweden CPI score 82/100, among the highest globally. Excellent WGI indicators. No adverse findings. T5_CLEAR at minimum.\n\n### Country & Sector Context (T6: 2/100)\nSweden presents very low contextual risk. Excellent CPI, ITUC rating 1, no child labor concerns, minimal GSI prevalence. T6_LOW_RISK at minimum.\n\n### Disclosure & Transparency (T7: 10/100)\nSustainability page published, ISO certifications, ILO procurement reference, and internal grievance procedures. Minor points for not publishing a formal modern slavery statement (not legally required in Sweden) and no third-party social audit. T7_FULL_DISCLOSURE fired with small gap adjustment.\n\n## Confidence & Limitations\n\n**Confidence Grade: A** -- 6 reputable sources consulted. Sweden provides excellent data availability. All major data points verified. No significant gaps.\n\n## Recommendation\n\nStandard onboarding procedures appropriate. No enhanced due diligence required. Low-risk supplier suitable for standard vendor management.",
+      "supplier_name": "Nordic SafeGuard Systems AB",
+      "country_code": "SE"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-gleif-nordic-001",
+          "source_id": "gleif",
+          "source_url": "https://api.gleif.org/api/v1/lei-records",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_CLEAR"],
+          "category": "identity",
+          "summary": "Active LEI. Registered with Bolagsverket (556789-0123). Beneficial ownership disclosed: Erik Lindqvist (60%), Anna Bergstrom (40%). No PEP or INTERPOL hits.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-opensanctions-nordic-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No matches on any sanctions or watchlists for Nordic SafeGuard Systems AB or associated persons.",
+          "confidence": 0.98,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-cpi-se-001",
+          "source_id": "cpi",
+          "source_url": "https://www.transparency.org/cpi",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T5", "T6"],
+          "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+          "category": "governance",
+          "summary": "Sweden CPI score: 82/100 (rank 6). Very low corruption risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:02:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-country-indices-se-001",
+          "source_id": "country_indices",
+          "source_url": null,
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T3", "T6"],
+          "indicator_ids": ["T3_TIP", "T6_ITUC", "T6_LOW_RISK"],
+          "category": "country_risk",
+          "summary": "Sweden: TIP Tier 1, ITUC rating 1, EPI score 78.8. Very low contextual risk across all dimensions.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:03:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-web-nordic-001",
+          "source_id": "web",
+          "source_url": "https://www.nordic-safeguard.example.se/about",
+          "source_domain": "nordic-safeguard.example.se",
+          "source_tier": 4,
+          "source_type": "web_scrape",
+          "theme_tags": ["T4", "T7"],
+          "indicator_ids": ["T7_FULL_DISCLOSURE"],
+          "category": "disclosure",
+          "summary": "ISO 9001 and ISO 14001 certified. CE-marked products. Sustainability page with environmental commitments. ILO referenced in procurement guidelines. Internal grievance procedures documented.",
+          "confidence": 0.80,
+          "timestamp": "2025-12-15T10:04:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-worldbank-se-001",
+          "source_id": "worldbank_esg",
+          "source_url": "https://databank.worldbank.org",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T5"],
+          "indicator_ids": ["T5_WGI_LOW"],
+          "category": "governance",
+          "summary": "Sweden WGI average: 1.78 (scale -2.5 to 2.5). Among the highest globally. All six governance indicators strong.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:05:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Nordic SafeGuard Systems AB (SE, Safety Equipment) with excellent country-level indicators and clean entity screening.\n\nT1 Identity & Ownership (5/100): Active LEI, Bolagsverket registration, full beneficial ownership disclosure. No PEP or INTERPOL hits. T1_CLEAR fires at minimum (5 points).\n\nT2 Sanctions & Watchlists (0/100): Clean across all databases. T2_CLEAR at 0 points.\n\nT3 Labour & Human Rights (5/100): Sweden TIP Tier 1 (T3_TIP: 0). No ILAB concerns for safety equipment in Sweden. ILO procurement reference provides additional assurance. T3_CLEAR at minimum (5 points).\n\nT4 Environment (10/100): Manufacturing has moderate base risk (T4_SECTOR_BASE: 10 for safety equipment/manufacturing). ISO 14001 partially offsets. No incidents. Low-impact sector relative to extractives or chemicals.\n\nT5 Governance & Corruption (2/100): Sweden CPI 82 yields very low inversion (T5_CPI_INVERT: 2 normalized). WGI average 1.78 is excellent (T5_WGI_LOW: 0). T5_CLEAR at minimum.\n\nT6 Country & Sector Context (2/100): Sweden is among the lowest-risk countries globally. CPI contribution minimal (T6_CPI: 0-2). ITUC rating 1 (0 points). No ILAB, GSI, or child labor concerns. T6_LOW_RISK at minimum (2 points).\n\nT7 Disclosure & Transparency (10/100): Good disclosure for a 380-person private company. ISO certifications, sustainability page, procurement guidelines. T7_FULL_DISCLOSURE fires at 10 reflecting minor gap (no formal modern slavery statement, though not legally required, and no third-party social audit).",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 5.0, \"T2\": 0.0, \"T3\": 5.0, \"T4\": 10.0, \"T5\": 2.0, \"T6\": 2.0, \"T7\": 10.0}, \"composite_score\": 5.15, \"traffic_light\": \"green\", \"confidence_grade\": \"A\", \"confidence_reasoning\": \"6 reputable sources consulted including GLEIF, OpenSanctions, CPI, country indices, and web research. Sweden provides excellent data availability. All major data points verified. No gaps.\", \"red_flags\": [], \"research_gaps\": [], \"judgement_reasoning\": {}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"All clear (registered, BO disclosed, no PEPs)\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T3\": [{\"id\": \"T3_TIP\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"TIP tier: Tier 1\"}, {\"id\": \"T3_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"None of the above\"}], \"T4\": [{\"id\": \"T4_SECTOR_BASE\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"Manufacturing sector moderate base risk\"}], \"T5\": [{\"id\": \"T5_CPI_INVERT\", \"points\": 2.0, \"evaluation\": \"deterministic\", \"description\": \"CPI inversion (100 - 82 = 18, normalized)\"}, {\"id\": \"T5_WGI_LOW\", \"points\": 0.0, \"evaluation\": \"deterministic\", \"description\": \"WGI governance excellent (avg 1.78)\"}], \"T6\": [{\"id\": \"T6_LOW_RISK\", \"points\": 2.0, \"evaluation\": \"deterministic\", \"description\": \"Low contextual risk\"}], \"T7\": [{\"id\": \"T7_FULL_DISCLOSURE\", \"points\": 10.0, \"evaluation\": \"deterministic\", \"description\": \"Full disclosure suite present (minor gap for formal modern slavery statement)\"}]}}",
+      "theme_scores": {"T1": 5.0, "T2": 0.0, "T3": 5.0, "T4": 10.0, "T5": 2.0, "T6": 2.0, "T7": 10.0}
+    },
+    "agents": {
+      "input_description": "Assess Nordic SafeGuard Systems AB (SE, Safety Equipment) -- clean low-risk scenario",
+      "actual_output": "Assessment complete",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Nordic SafeGuard Systems AB\", \"country\": \"SE\"}", "result_preview": "Active LEI found"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Nordic SafeGuard Systems AB\", \"schema_\": \"LegalEntity\", \"country\": \"SE\"}", "result_preview": "No sanctions matches"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"SE\"}", "result_preview": "CPI: 82"},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"SE\"}", "result_preview": "TIP: Tier 1, ITUC: 1"},
+        {"tool_name": "worldbank_esg", "node_name": "identity", "args": "{\"country_iso2\": \"SE\"}", "result_preview": "WGI avg: 1.78"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Nordic SafeGuard Systems AB controversy\"}", "result_preview": "No adverse media results"},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.nordic-safeguard.example.se/about\"}", "result_preview": "ISO certs, sustainability page found"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 5.15, Traffic: green, Confidence: A"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "worldbank_esg", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Nordic SafeGuard Systems AB\", \"country\": \"SE\"}", "result_preview": "LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Nordic SafeGuard Systems AB\"}", "result_preview": "No matches"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"SE\"}", "result_preview": "CPI: 82"},
+      {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"SE\"}", "result_preview": "Indices loaded"},
+      {"tool_name": "worldbank_esg", "node_name": "identity", "args": "{\"country_iso2\": \"SE\"}", "result_preview": "WGI loaded"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Nordic SafeGuard Systems\"}", "result_preview": "No results"},
+      {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.nordic-safeguard.example.se/about\"}", "result_preview": "Summarized"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Scored"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "narrative"]
+  }
+}

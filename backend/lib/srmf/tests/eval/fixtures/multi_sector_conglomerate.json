@@ -1,0 +1,150 @@
+{
+  "scenario_id": "multi_sector_conglomerate",
+  "scenario_type": "multi_sector",
+  "supplier_name": "Atlas Diversified Holdings",
+  "country_code": "IN",
+  "sector": "Conglomerate",
+  "description": "Multi-sector conglomerate scenario for an Indian diversified holding company operating across manufacturing, infrastructure, and financial services. Mixed risk profile with some governance transparency but elevated country and sector contextual risks.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.atlas-diversified.example.in/corporate",
+      "extraction_goal": "Extract corporate governance, ownership, multi-sector operations, ESG policies, and compliance documentation",
+      "source_page_text": "Atlas Diversified Holdings is one of India's mid-tier diversified conglomerates headquartered in Mumbai. The group operates across three divisions: Atlas Engineering (heavy manufacturing and steel fabrication), Atlas Infra (road and bridge construction), and Atlas Financial Services (trade finance and insurance brokerage). Founded in 1992, the group employs approximately 18,000 workers across 12 facilities in Maharashtra, Gujarat, and Tamil Nadu.\n\nThe company is listed on the BSE (formerly Bombay Stock Exchange) with a market capitalization of approximately INR 45 billion. The Patel family holds a 42% controlling stake through Atlas Family Investments Pvt Ltd. Remaining shares are publicly traded. The group's LEI is registered with the CCIL (Clearing Corporation of India). Beneficial ownership information is disclosed per SEBI regulations.\n\nAtlas publishes an annual integrated report and has adopted the Business Responsibility and Sustainability Reporting (BRSR) framework mandated by SEBI. The group holds ISO 14001 certification for its manufacturing division and ISO 45001 for occupational health and safety. However, the construction division has faced scrutiny over worker safety conditions at two project sites in 2024, resulting in state-level labor inspections. No formal penalties were issued.\n\nThe company does not publish a standalone modern slavery statement but references ILO conventions in its supplier code of conduct. No third-party social audit has been disclosed.",
+      "summary_text": "Atlas Diversified Holdings is a Mumbai-headquartered Indian conglomerate operating across engineering, infrastructure, and financial services with 18,000 employees. The Patel family holds 42% through Atlas Family Investments. BSE-listed with LEI registered. BRSR reporting adopted, ISO 14001 and ISO 45001 certifications held. Worker safety scrutiny at construction sites in 2024 but no penalties. No standalone modern slavery statement or third-party social audit.",
+      "actual_output_json": "{\"url\": \"https://www.atlas-diversified.example.in/corporate\", \"summary\": \"Atlas Diversified Holdings is a Mumbai-headquartered Indian conglomerate operating across engineering, infrastructure, and financial services with 18,000 employees. The Patel family holds 42% through Atlas Family Investments. BSE-listed with LEI registered. BRSR reporting adopted, ISO 14001 and ISO 45001 certifications held. Worker safety scrutiny at construction sites in 2024 but no penalties. No standalone modern slavery statement or third-party social audit.\", \"links\": [{\"url\": \"https://www.atlas-diversified.example.in/brsr-report-2024\", \"anchor_text\": \"BRSR Report 2024\"}, {\"url\": \"https://www.atlas-diversified.example.in/supplier-code\", \"anchor_text\": \"Supplier Code of Conduct\"}], \"source_domain\": \"atlas-diversified.example.in\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "Indian conglomerate, Patel family 42% ownership, BSE-listed, BRSR reporting, ISO certified, construction safety scrutiny, no modern slavery statement"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 15, "T2": 5, "T3": 40, "T4": 35, "T5": 30, "T6": 40, "T7": 30},
+        "composite_score": 29.75,
+        "traffic_light": "green",
+        "confidence_grade": "B",
+        "confidence_reasoning": "5 sources consulted including GLEIF, OpenSanctions, CPI, ILAB, and web research. Good data availability for a publicly listed Indian company. Minor gap in third-party audit documentation.",
+        "red_flags": [],
+        "research_gaps": ["No third-party social audit report available", "Construction division safety incident details limited"]
+      },
+      "actual_output": "# Supplier Risk Assessment: Atlas Diversified Holdings\n\n## Executive Summary\n\nAtlas Diversified Holdings presents a **lower-risk profile** (composite score: 29.75/100, GREEN) for a multi-sector Indian conglomerate. The Mumbai-headquartered group demonstrates reasonable governance with BSE listing, LEI registration, and SEBI-mandated BRSR reporting. Elevated scores in labor and country context themes reflect India's structural risk profile and construction-sector safety concerns rather than entity-specific failures.\n\n## Key Findings\n\n### Identity & Ownership (T1: 15/100)\nActive LEI registered with CCIL. BSE-listed company with disclosed beneficial ownership per SEBI regulations. Patel family holds 42% controlling stake through Atlas Family Investments Pvt Ltd. No PEP or INTERPOL hits on directors.\n\n### Sanctions & Watchlists (T2: 5/100)\nNo matches on any sanctions or watchlists. Clean screening across all databases.\n\n### Labour & Human Rights (T3: 40/100)\nIndia is TIP Tier 2 (T3_TIP: 5 points). ILAB identifies goods produced in India relevant to the group's sectors. Worker safety scrutiny at construction sites noted, though no formal penalties issued. Supplier code references ILO conventions but no standalone modern slavery statement.\n\n### Environment (T4: 35/100)\nMulti-sector operations with varying environmental risk. Manufacturing and construction divisions carry higher base risk (T4_SECTOR_BASE: 20). ISO 14001 certification partially mitigates. Environmental permits verification incomplete for construction division.\n\n### Governance & Corruption (T5: 30/100)\nIndia CPI score 39/100 indicates moderate-to-high corruption environment. WGI indicators are mixed. No specific corruption allegations found against the entity.\n\n### Country & Sector Context (T6: 40/100)\nIndia presents moderate contextual risk. CPI below global median, ITUC rating 5, and some ILAB commodity concerns for the sector. Construction and manufacturing sectors add contextual complexity.\n\n### Disclosure & Transparency (T7: 30/100)\nBRSR reporting adopted per SEBI mandate. Supplier code of conduct published. ISO certifications held. Gaps in standalone modern slavery statement and third-party social audit disclosure.\n\n## Confidence & Limitations\n\n**Confidence Grade: B** -- Good data availability for a BSE-listed company. Assessment would benefit from access to third-party audit reports and detailed construction safety documentation.\n\n## Recommendation\n\nStandard onboarding with focused due diligence on construction division safety record and labor practices. Request third-party social audit documentation.",
+      "supplier_name": "Atlas Diversified Holdings",
+      "country_code": "IN"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-gleif-atlas-001",
+          "source_id": "gleif",
+          "source_url": "https://api.gleif.org/api/v1/lei-records",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_CLEAR"],
+          "category": "identity",
+          "summary": "Active LEI registered with CCIL. BSE-listed company with disclosed beneficial ownership. Patel family holds 42% through Atlas Family Investments Pvt Ltd.",
+          "confidence": 0.90,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-opensanctions-atlas-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No sanctions or watchlist matches found for Atlas Diversified Holdings or associated persons.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-cpi-in-001",
+          "source_id": "cpi",
+          "source_url": "https://www.transparency.org/cpi",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T5", "T6"],
+          "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+          "category": "governance",
+          "summary": "India CPI score: 39/100. Moderate-to-high corruption risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:02:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-country-indices-in-001",
+          "source_id": "country_indices",
+          "source_url": null,
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T3", "T6"],
+          "indicator_ids": ["T3_TIP", "T6_ITUC"],
+          "category": "country_risk",
+          "summary": "India: TIP Tier 2, ITUC rating 5 (no guarantee of rights). Moderate labor rights risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:03:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-web-atlas-001",
+          "source_id": "web",
+          "source_url": "https://www.atlas-diversified.example.in/corporate",
+          "source_domain": "atlas-diversified.example.in",
+          "source_tier": 4,
+          "source_type": "web_scrape",
+          "theme_tags": ["T4", "T7"],
+          "indicator_ids": ["T7_NO_STATEMENT"],
+          "category": "disclosure",
+          "summary": "Company publishes BRSR report and has supplier code of conduct referencing ILO conventions. ISO 14001 and ISO 45001 certified. No standalone modern slavery statement or third-party social audit. Worker safety scrutiny at construction sites in 2024.",
+          "confidence": 0.75,
+          "timestamp": "2025-12-15T10:04:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Atlas Diversified Holdings (IN, Conglomerate) across seven risk themes with mixed data availability.\n\nT1 Identity & Ownership (15/100): Active LEI, BSE-listed, beneficial ownership disclosed per SEBI. T1_CLEAR indicator fires at upper range (15 points) reflecting publicly listed status with some complexity from family holding structure.\n\nT2 Sanctions & Watchlists (5/100): Clean screening. T2_CLEAR fired at 5 points.\n\nT3 Labour & Human Rights (40/100): India is TIP Tier 2 (T3_TIP: 5 points). Construction division safety scrutiny contributes to elevated score. No standalone modern slavery statement. ILAB sector concerns for construction and manufacturing add risk.\n\nT4 Environment (35/100): Multi-sector with manufacturing and construction carrying higher base risk (T4_SECTOR_BASE: 20 judgemental). ISO 14001 partially mitigates but construction division environmental permits unverified (T4_PERMITS: 10). Low EPI for India adds minor points.\n\nT5 Governance & Corruption (30/100): India CPI 39 yields moderate inversion (T5_CPI_INVERT: 15 normalized). WGI mixed. No specific corruption allegations (T5_CLEAR: 5).\n\nT6 Country & Sector Context (40/100): India CPI contribution (T6_CPI: 12). ITUC rating 5 (T6_ITUC: 15). ILAB pairing for construction sector (T6_ILAB_PAIR: 10). GSI moderate prevalence contributes.\n\nT7 Disclosure & Transparency (30/100): BRSR reporting and supplier code provide baseline. Gaps: no standalone modern slavery statement (T7_NO_STATEMENT: 15) and no third-party audit (T7_NO_AUDIT: 10). Partial credit for existing disclosures.",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 15.0, \"T2\": 5.0, \"T3\": 40.0, \"T4\": 35.0, \"T5\": 30.0, \"T6\": 40.0, \"T7\": 30.0}, \"composite_score\": 29.75, \"traffic_light\": \"green\", \"confidence_grade\": \"B\", \"confidence_reasoning\": \"5 sources consulted including GLEIF, OpenSanctions, CPI, ILAB, and web research. Good data availability for a publicly listed Indian company. Minor gap in third-party audit documentation.\", \"red_flags\": [], \"research_gaps\": [\"No third-party social audit report available\", \"Construction division safety incident details limited\"], \"judgement_reasoning\": {\"T4_SECTOR_BASE\": {\"points\": 20.0, \"reasoning\": \"Multi-sector operations with manufacturing and construction carrying higher environmental base risk.\"}}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_CLEAR\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"All clear (registered, BO disclosed via SEBI)\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T3\": [{\"id\": \"T3_TIP\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"TIP tier: Tier 2\"}], \"T5\": [{\"id\": \"T5_CPI_INVERT\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"CPI inversion (100 - 39 = 61, normalized)\"}], \"T6\": [{\"id\": \"T6_CPI\", \"points\": 12.0, \"evaluation\": \"deterministic\", \"description\": \"CPI country corruption context\"}, {\"id\": \"T6_ITUC\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"ITUC rights index: rating 5\"}, {\"id\": \"T6_ILAB_PAIR\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"DOL commodity-country risk pairing (construction)\"}], \"T7\": [{\"id\": \"T7_NO_STATEMENT\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"No modern slavery / due-diligence statement\"}, {\"id\": \"T7_NO_AUDIT\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"No audit / certification history\"}]}}",
+      "theme_scores": {"T1": 15.0, "T2": 5.0, "T3": 40.0, "T4": 35.0, "T5": 30.0, "T6": 40.0, "T7": 30.0}
+    },
+    "agents": {
+      "input_description": "Assess Atlas Diversified Holdings (IN, Conglomerate) across all risk themes",
+      "actual_output": "Assessment complete",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Atlas Diversified Holdings\", \"country\": \"IN\"}", "result_preview": "LEI found via CCIL"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Atlas Diversified Holdings\", \"schema_\": \"LegalEntity\", \"country\": \"IN\"}", "result_preview": "No sanctions matches"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"IN\"}", "result_preview": "CPI: 39"},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"IN\"}", "result_preview": "TIP: Tier 2, ITUC: 5"},
+        {"tool_name": "check_forced_labor", "node_name": "identity", "args": "{\"country\": \"IN\", \"sector\": \"Conglomerate\"}", "result_preview": "ILAB partial hits"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Atlas Diversified Holdings India controversy\"}", "result_preview": "Construction safety scrutiny articles"},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.atlas-diversified.example.in/corporate\"}", "result_preview": "BRSR report, ISO certs, no modern slavery statement"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 29.75, Traffic: green"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "check_forced_labor", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Atlas Diversified Holdings\", \"country\": \"IN\"}", "result_preview": "LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Atlas Diversified Holdings\"}", "result_preview": "No matches"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"IN\"}", "result_preview": "CPI: 39"},
+      {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"IN\"}", "result_preview": "Indices loaded"},
+      {"tool_name": "check_forced_labor", "node_name": "identity", "args": "{\"country\": \"IN\", \"sector\": \"Conglomerate\"}", "result_preview": "Partial hits"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Atlas Diversified Holdings\"}", "result_preview": "Safety articles"},
+      {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.atlas-diversified.example.in/corporate\"}", "result_preview": "Page summarized"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "All themes scored"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "narrative"]
+  }
+}

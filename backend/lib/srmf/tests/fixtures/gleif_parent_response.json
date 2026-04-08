@@ -1,0 +1,13 @@
+{
+  "data": {
+    "type": "relationship-records",
+    "id": "PARENT_REL_ID",
+    "attributes": {
+      "relationship": {
+        "startNode": { "id": "969500QW8HSKLBA6L382", "type": "lei-records" },
+        "endNode": { "id": "PARENT_LEI_12345", "type": "lei-records" },
+        "type": "IS_DIRECTLY_CONSOLIDATED_BY"
+      }
+    }
+  }
+}

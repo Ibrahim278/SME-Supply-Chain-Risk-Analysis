@@ -1,0 +1,30 @@
+{
+  "CC.EST": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2024-11-05"},
+    [{"indicator": {"id": "CC.EST", "value": "Control of Corruption: Estimate"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2023", "value": -1.12086641788483, "obs_status": "", "decimal": 0}]
+  ],
+  "GE.EST": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2024-11-05"},
+    [{"indicator": {"id": "GE.EST", "value": "Government Effectiveness: Estimate"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2023", "value": -0.697334110736847, "obs_status": "", "decimal": 0}]
+  ],
+  "PV.EST": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2024-11-05"},
+    [{"indicator": {"id": "PV.EST", "value": "Political Stability and Absence of Violence/Terrorism: Estimate"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2023", "value": -0.908656716346741, "obs_status": "", "decimal": 0}]
+  ],
+  "RL.EST": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2024-11-05"},
+    [{"indicator": {"id": "RL.EST", "value": "Rule of Law: Estimate"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2023", "value": -0.502657234668732, "obs_status": "", "decimal": 0}]
+  ],
+  "RQ.EST": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2024-11-05"},
+    [{"indicator": {"id": "RQ.EST", "value": "Regulatory Quality: Estimate"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2023", "value": -0.914152979850769, "obs_status": "", "decimal": 0}]
+  ],
+  "VA.EST": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2024-11-05"},
+    [{"indicator": {"id": "VA.EST", "value": "Voice and Accountability: Estimate"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2023", "value": -0.753886342048645, "obs_status": "", "decimal": 0}]
+  ],
+  "SL.TLF.0714.ZS": [
+    {"page": 1, "pages": 1, "per_page": 50, "total": 1, "sourceid": null, "lastupdated": "2026-02-24"},
+    [{"indicator": {"id": "SL.TLF.0714.ZS", "value": "Children in employment, total (% of children ages 7-14)"}, "country": {"id": "BD", "value": "Bangladesh"}, "countryiso3code": "BGD", "date": "2013", "value": 5.002084, "obs_status": "", "decimal": 1}]
+  ]
+}

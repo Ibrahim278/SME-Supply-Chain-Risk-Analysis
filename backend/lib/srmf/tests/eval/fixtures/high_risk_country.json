@@ -1,0 +1,156 @@
+{
+  "scenario_id": "high_risk_country",
+  "scenario_type": "high_risk_country",
+  "supplier_name": "Jade Garment Works Ltd",
+  "country_code": "MM",
+  "sector": "Textiles",
+  "description": "High-risk country scenario for a textiles manufacturer in Myanmar. Country-level indices are poor across governance, corruption, labor rights, and modern slavery. Sector-specific risks include ILAB forced labor hits for garments in Myanmar. No individual sanctions match but systemic country-level risk drives the score into red territory.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.jade-garment.example.mm/about",
+      "extraction_goal": "Extract corporate governance, ownership, labor practices, and environmental information for a Myanmar textiles manufacturer",
+      "source_page_text": "Jade Garment Works Ltd is a garment manufacturing company based in Yangon, Myanmar. The company produces ready-made garments for export, primarily to European and North American markets. Jade Garment operates two factories in the Hlaing Tharyar Industrial Zone employing approximately 3,500 workers. The company was established in 2015 and is privately held. No beneficial ownership information is publicly available. The company does not publish sustainability reports or maintain a public-facing compliance program. Working hours are stated as compliant with Myanmar labor law.",
+      "summary_text": "Jade Garment Works Ltd is a Yangon-based garment manufacturer with two factories in Hlaing Tharyar Industrial Zone employing 3,500 workers. The company produces ready-made garments for export. Privately held with no beneficial ownership disclosure. No sustainability reports or public compliance program.",
+      "actual_output_json": "{\"url\": \"https://www.jade-garment.example.mm/about\", \"summary\": \"Jade Garment Works Ltd is a Yangon-based garment manufacturer with two factories in Hlaing Tharyar Industrial Zone employing 3,500 workers. The company produces ready-made garments for export. Privately held with no beneficial ownership disclosure. No sustainability reports or public compliance program.\", \"links\": [], \"source_domain\": \"jade-garment.example.mm\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "Myanmar garment manufacturer, 3500 workers, no BO disclosure, no sustainability reporting, export-focused"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 55, "T2": 5, "T3": 75, "T4": 25, "T5": 60, "T6": 65, "T7": 60},
+        "composite_score": 52.75,
+        "traffic_light": "amber",
+        "confidence_grade": "B",
+        "confidence_reasoning": "4 sources consulted including OpenSanctions, CPI, ILAB, and country indices. Web research provided additional context. Myanmar-specific data gaps in corporate registry and modern slavery registries.",
+        "red_flags": [
+          {"id": 4, "trigger": "TIP Tier-3 or Special Case country AND high-risk commodity pairing", "themes": ["T3", "T6"], "evidence": "Myanmar is classified as Special Case on the TIP report and garments are a high-risk commodity pairing with known forced labor indicators"},
+          {"id": 5, "trigger": "Credible forced-labour or child-labour allegation (recent, reputable)", "themes": ["T3"], "evidence": "ILAB identifies garments produced in Myanmar as involving forced labor and child labor"}
+        ],
+        "research_gaps": [
+          "No corporate registry data accessible for Myanmar entities",
+          "Modern slavery statement registries do not cover Myanmar"
+        ]
+      },
+      "actual_output": "# Supplier Risk Assessment: Jade Garment Works Ltd\n\n## Executive Summary\n\nJade Garment Works Ltd presents a **medium-to-high risk profile** (composite score: 52.75/100, AMBER) driven primarily by severe country-level risk factors in Myanmar. The Yangon-based garment manufacturer operates in a jurisdiction with extremely poor governance indicators, documented forced labor in the garment sector, and a Special Case TIP tier classification. Two red flags were triggered related to forced labor and country-commodity risk pairing.\n\n## Key Findings\n\n### Identity & Ownership (T1: 55/100)\nNo LEI found. No accessible corporate registry for Myanmar. Beneficial ownership not disclosed. Entity resolved by name only. The privately held structure with no transparency raises identity risk.\n\n### Sanctions & Watchlists (T2: 5/100)\nNo entity-level sanctions matches found. Note that broader Myanmar-related sanctions apply to certain sectors and individuals but the entity itself was not found on any list.\n\n### Labour & Human Rights (T3: 75/100)\n**HIGH RISK.** Myanmar is classified as a Special Case on the TIP report (T3_TIP: 25 points). ILAB identifies garments produced in Myanmar as involving both forced labor and child labor (T3_ILAB_HIT: 35 points). The company does not publish evidence of labor due diligence or grievance mechanisms. Red flags #4 and #5 triggered.\n\n### Environment (T4: 25/100)\nTextiles sector carries high environmental base risk (T4_SECTOR_BASE: 20). Low EPI score for Myanmar (T4_LOW_EPI: 5). Environmental permits unverifiable.\n\n### Governance & Corruption (T5: 60/100)\nMyanmar has very low CPI score (23/100), yielding high inversion score (T5_CPI_INVERT: 19). WGI governance indicators among the lowest globally. No specific corruption allegations found but systemic governance weakness assessed.\n\n### Country & Sector Context (T6: 65/100)\nMyanmar presents extreme contextual risk. Very low CPI, ITUC rating 5 (no guarantee of rights), high GSI prevalence, and ILAB country-commodity pairing. T6_CPI, T6_ILAB_PAIR, T6_ITUC, and T6_GSI indicators all contribute.\n\n### Disclosure & Transparency (T7: 60/100)\nNo public policies, sustainability reports, supplier code, grievance mechanism, or audit history found. Complete transparency deficit. T7_NO_POLICY, T7_NO_STATEMENT, T7_NO_GRIEVANCE, and T7_NO_AUDIT all fired.\n\n## Red Flags\n\n1. **TIP Tier-3/Special Case + high-risk commodity** -- Myanmar Special Case classification combined with garment sector forced labor pairing.\n2. **Credible forced labour allegation** -- ILAB identifies garments in Myanmar as involving forced and child labor.\n\n## Confidence & Limitations\n\n**Confidence Grade: B** -- 4 sources consulted. Assessment limited by inaccessible Myanmar corporate registries and no modern slavery statement coverage.\n\n## Recommendation\n\nEnhanced due diligence required. Recommend on-site labor audit, beneficial ownership verification through direct engagement, and supply chain traceability assessment before onboarding.",
+      "supplier_name": "Jade Garment Works Ltd",
+      "country_code": "MM"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-opensanctions-jade-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No sanctions or watchlist matches found for Jade Garment Works Ltd.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-cpi-mm-001",
+          "source_id": "cpi",
+          "source_url": "https://www.transparency.org/cpi",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T5", "T6"],
+          "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+          "category": "governance",
+          "summary": "Myanmar CPI score: 23/100. Extremely high corruption risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-ilab-mm-garments-001",
+          "source_id": "ilab",
+          "source_url": "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T3", "T6"],
+          "indicator_ids": ["T3_ILAB_HIT", "T6_ILAB_PAIR"],
+          "category": "forced_labor",
+          "summary": "ILAB identifies garments produced in Myanmar as involving both forced labor and child labor. High-risk commodity-country pairing.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:02:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-country-indices-mm-001",
+          "source_id": "country_indices",
+          "source_url": null,
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T3", "T6"],
+          "indicator_ids": ["T3_TIP", "T6_ITUC", "T6_GSI"],
+          "category": "country_risk",
+          "summary": "Myanmar: TIP Special Case, ITUC rating 5 (no guarantee of rights), GSI prevalence high. Extreme labor rights risk environment.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:03:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-web-jade-001",
+          "source_id": "web",
+          "source_url": "https://www.jade-garment.example.mm/about",
+          "source_domain": "jade-garment.example.mm",
+          "source_tier": 4,
+          "source_type": "web_scrape",
+          "theme_tags": ["T1", "T7"],
+          "indicator_ids": ["T1_NO_BO", "T7_NO_POLICY"],
+          "category": "disclosure",
+          "summary": "Company website provides minimal information. No beneficial ownership disclosure, no sustainability reporting, no supplier code of conduct or grievance mechanism.",
+          "confidence": 0.70,
+          "timestamp": "2025-12-15T10:04:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Jade Garment Works Ltd (MM, Textiles) with country-level risk as the dominant factor.\n\nT1 Identity & Ownership (55/100): No LEI found (T1_NO_LEI: 15 points). No corporate registry data for Myanmar (T1_NO_REGISTRY: 25 points). Beneficial ownership not disclosed (T1_NO_BO: 30 points minus T1_NAME_ONLY overlap). Entity resolved by name only.\n\nT2 Sanctions & Watchlists (5/100): Clean screening. T2_CLEAR fired at 5 points. No entity-level sanctions found despite Myanmar country-level restrictions.\n\nT3 Labour & Human Rights (75/100): TIP Special Case for Myanmar (T3_TIP: 25 points). ILAB identifies garments in Myanmar as involving forced and child labor (T3_ILAB_HIT: 35 points judgemental, high due to both flags). T3_CLEAR not applicable given positive hits. Two red flags triggered: #4 (TIP Special Case + commodity pairing) and #5 (credible forced labor allegation from ILAB).\n\nT4 Environment (25/100): Textiles sector carries high environmental base risk (T4_SECTOR_BASE: 20 points). Low EPI for Myanmar (T4_LOW_EPI: 5 points).\n\nT5 Governance & Corruption (60/100): Myanmar CPI 23 yields high inversion score (T5_CPI_INVERT: 19 points normalized). WGI governance indicators very low (T5_WGI_LOW: 8 points). Systemic governance weakness across all indicators.\n\nT6 Country & Sector Context (65/100): Very low CPI (T6_CPI: 15 points). ILAB commodity-country pairing (T6_ILAB_PAIR: 20 points). ITUC rating 5 (T6_ITUC: 15 points). GSI high prevalence (T6_GSI: 15 points).\n\nT7 Disclosure & Transparency (60/100): No policy (T7_NO_POLICY: 20), no statement (T7_NO_STATEMENT: 15), no grievance mechanism (T7_NO_GRIEVANCE: 15), no audit (T7_NO_AUDIT: 10). Complete transparency deficit.",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 55.0, \"T2\": 5.0, \"T3\": 75.0, \"T4\": 25.0, \"T5\": 60.0, \"T6\": 65.0, \"T7\": 60.0}, \"composite_score\": 52.75, \"traffic_light\": \"amber\", \"confidence_grade\": \"B\", \"confidence_reasoning\": \"4 sources consulted including OpenSanctions, CPI, ILAB, and country indices. Web research provided additional context. Myanmar-specific data gaps in corporate registry and modern slavery registries.\", \"red_flags\": [{\"id\": 4, \"trigger\": \"TIP Tier-3 or Special Case country AND high-risk commodity pairing\", \"themes\": [\"T3\", \"T6\"], \"evidence\": \"Myanmar is classified as Special Case on the TIP report and garments are a high-risk commodity pairing with known forced labor indicators\"}, {\"id\": 5, \"trigger\": \"Credible forced-labour or child-labour allegation (recent, reputable)\", \"themes\": [\"T3\"], \"evidence\": \"ILAB identifies garments produced in Myanmar as involving forced labor and child labor\"}], \"research_gaps\": [\"No corporate registry data accessible for Myanmar entities\", \"Modern slavery statement registries do not cover Myanmar\"], \"judgement_reasoning\": {\"T3_ILAB_HIT\": {\"points\": 35.0, \"reasoning\": \"Both forced labor and child labor flags for garments in Myanmar. Multiple goods matched.\"}, \"T4_SECTOR_BASE\": {\"points\": 20.0, \"reasoning\": \"Textiles is a high-risk environmental sector.\"}}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_NO_REGISTRY\", \"points\": 25.0, \"evaluation\": \"deterministic\", \"description\": \"Entity not found in national registry\"}, {\"id\": \"T1_NO_BO\", \"points\": 30.0, \"evaluation\": \"deterministic\", \"description\": \"Beneficial owner(s) not disclosed\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T3\": [{\"id\": \"T3_TIP\", \"points\": 25.0, \"evaluation\": \"deterministic\", \"description\": \"TIP tier: Special Case\"}, {\"id\": \"T3_ILAB_HIT\", \"points\": 35.0, \"evaluation\": \"judgemental\", \"description\": \"DOL ILAB country+goods hit (garments, both forced and child labor)\"}], \"T4\": [{\"id\": \"T4_SECTOR_BASE\", \"points\": 20.0, \"evaluation\": \"judgemental\", \"description\": \"High-risk sector base (textiles)\"}, {\"id\": \"T4_LOW_EPI\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"Low EPI score for Myanmar\"}], \"T5\": [{\"id\": \"T5_CPI_INVERT\", \"points\": 19.0, \"evaluation\": \"deterministic\", \"description\": \"CPI inversion (100 - 23 = 77, normalized)\"}], \"T6\": [{\"id\": \"T6_CPI\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"CPI country corruption context\"}, {\"id\": \"T6_ILAB_PAIR\", \"points\": 20.0, \"evaluation\": \"judgemental\", \"description\": \"DOL commodity-country risk pairing\"}, {\"id\": \"T6_ITUC\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"ITUC rights index: rating 5\"}, {\"id\": \"T6_GSI\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"GSI high modern-slavery prevalence\"}], \"T7\": [{\"id\": \"T7_NO_POLICY\", \"points\": 20.0, \"evaluation\": \"judgemental\", \"description\": \"No public policy or supplier code\"}, {\"id\": \"T7_NO_STATEMENT\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"No modern slavery / due-diligence statement\"}, {\"id\": \"T7_NO_GRIEVANCE\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"No grievance mechanism evidence\"}, {\"id\": \"T7_NO_AUDIT\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"No audit / certification history\"}]}}",
+      "theme_scores": {"T1": 55.0, "T2": 5.0, "T3": 75.0, "T4": 25.0, "T5": 60.0, "T6": 65.0, "T7": 60.0}
+    },
+    "agents": {
+      "input_description": "Assess Jade Garment Works Ltd (MM, Textiles) -- high-risk country scenario",
+      "actual_output": "Assessment complete",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Jade Garment Works Ltd\", \"country\": \"MM\"}", "result_preview": "No LEI found"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Jade Garment Works Ltd\", \"schema_\": \"LegalEntity\", \"country\": \"MM\"}", "result_preview": "No sanctions matches"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"MM\"}", "result_preview": "CPI: 23"},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"MM\"}", "result_preview": "TIP: Special Case, ITUC: 5"},
+        {"tool_name": "check_forced_labor", "node_name": "identity", "args": "{\"country\": \"MM\", \"sector\": \"Textiles\"}", "result_preview": "ILAB hit: garments (forced + child labor)"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Jade Garment Works Ltd Myanmar labor violations\"}", "result_preview": "No specific entity results"},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.jade-garment.example.mm/about\"}", "result_preview": "Minimal corporate info, no compliance docs"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 52.75, Traffic: amber"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "check_forced_labor", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Jade Garment Works Ltd\", \"country\": \"MM\"}", "result_preview": "No LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Jade Garment Works Ltd\"}", "result_preview": "No matches"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"MM\"}", "result_preview": "CPI: 23"},
+      {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"MM\"}", "result_preview": "Indices loaded"},
+      {"tool_name": "check_forced_labor", "node_name": "identity", "args": "{\"country\": \"MM\", \"sector\": \"Textiles\"}", "result_preview": "ILAB hit"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Jade Garment Works\"}", "result_preview": "No specific results"},
+      {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.jade-garment.example.mm/about\"}", "result_preview": "Minimal info"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Scored"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "narrative"]
+  }
+}

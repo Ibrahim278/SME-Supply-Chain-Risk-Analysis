@@ -1,0 +1,107 @@
+{
+  "scenario_id": "data_sparse_unknown",
+  "scenario_type": "data_sparse",
+  "supplier_name": "Oceanic Trading Co",
+  "country_code": "VU",
+  "sector": "Trading",
+  "description": "Data-sparse scenario for an unknown entity in Vanuatu with minimal public data. GLEIF returns no LEI, corporate registry data unavailable, limited web presence. Confidence grade C triggers gap-filler loop but yields no additional data. High uncertainty reflected in scores.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.oceanic-trading.example.vu",
+      "extraction_goal": "Extract corporate governance, ownership, and operational details for supplier risk assessment",
+      "source_page_text": "Oceanic Trading Co is a general trading company based in Port Vila, Vanuatu.",
+      "summary_text": "Oceanic Trading Co is a general trading company based in Port Vila, Vanuatu. Very limited public information available. No corporate governance or ownership structure details found.",
+      "actual_output_json": "{\"url\": \"https://www.oceanic-trading.example.vu\", \"summary\": \"Oceanic Trading Co is a general trading company based in Port Vila, Vanuatu. Very limited public information available. No corporate governance or ownership structure details found.\", \"links\": [], \"source_domain\": \"oceanic-trading.example.vu\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": [\"brightdata\"]}",
+      "expected_summary": "Trading company in Vanuatu, minimal public data, no governance or ownership information"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 70, "T2": 5, "T3": 30, "T4": 15, "T5": 40, "T6": 35, "T7": 60},
+        "composite_score": 38.0,
+        "traffic_light": "amber",
+        "confidence_grade": "C",
+        "confidence_reasoning": "Only 2 sources available (OpenSanctions, CPI). Most data points are unavailable for this jurisdiction. High uncertainty across all themes except sanctions screening.",
+        "red_flags": [],
+        "research_gaps": [
+          "No LEI or corporate registry data available for Vanuatu",
+          "Beneficial ownership information not discoverable",
+          "No web presence beyond placeholder site",
+          "No modern slavery statement registry coverage",
+          "Environmental and sector certification status unknown"
+        ]
+      },
+      "actual_output": "# Supplier Risk Assessment: Oceanic Trading Co\n\n## Executive Summary\n\nOceanic Trading Co presents an **uncertain risk profile** (composite score: 38.0/100, AMBER) characterized by significant data gaps across nearly all assessment dimensions. The Port Vila, Vanuatu-based trading company has minimal public presence, no discoverable corporate registry entries, and no beneficial ownership information. While no sanctions matches were found, the absence of data across identity, labor, environmental, governance, and disclosure themes prevents confident risk assessment.\n\n## Key Findings\n\n### Identity & Ownership (T1: 70/100)\nNo LEI found. No corporate registry match in Vanuatu. Beneficial ownership not disclosed. Resolution limited to name-only. T1_NO_REGISTRY, T1_NO_BO, T1_NO_LEI, and T1_NAME_ONLY indicators all fired.\n\n### Sanctions & Watchlists (T2: 5/100)\nNo matches on sanctions or watchlists. OpenSanctions screening returned zero results. T2_CLEAR fired at 5 points.\n\n### Labour & Human Rights (T3: 30/100)\nVanuatu is not individually rated on the TIP report. No ILAB forced labor connections found for the trading sector. Data gaps prevent assessment of labor practices and supply chain risks.\n\n### Environment (T4: 15/100)\nTrading sector carries low environmental base risk. No environmental incidents or permit information discoverable.\n\n### Governance & Corruption (T5: 40/100)\nVanuatu has limited CPI coverage and weak governance indicators. No adverse media found but absence of data rather than confirmed clean status.\n\n### Country & Sector Context (T6: 35/100)\nVanuatu presents moderate contextual risk due to limited governance infrastructure and data availability. Small island developing state with limited regulatory framework.\n\n### Disclosure & Transparency (T7: 60/100)\nNo public policies, sustainability reports, supplier codes, grievance mechanisms, or audit history found. Complete opacity in disclosure and transparency.\n\n## Confidence & Limitations\n\n**Confidence Grade: C** -- Only 2 sources available. Assessment reliability is low. Gap-filler loop was triggered but yielded no additional data.\n\n### Research Gaps\n- No LEI or corporate registry data for Vanuatu\n- Beneficial ownership not discoverable\n- No web presence beyond placeholder site\n- No modern slavery statement registry coverage\n- Environmental and certification status unknown\n\n## Recommendation\n\nEnhanced due diligence required. Recommend direct engagement with the supplier to obtain corporate documentation, ownership records, and compliance certifications before onboarding.",
+      "supplier_name": "Oceanic Trading Co",
+      "country_code": "VU"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-opensanctions-oceanic-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No sanctions or watchlist matches found for Oceanic Trading Co.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-gleif-oceanic-001",
+          "source_id": "gleif",
+          "source_url": "https://api.gleif.org/api/v1/lei-records",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_NO_LEI", "T1_NAME_ONLY"],
+          "category": "identity",
+          "summary": "No LEI found for Oceanic Trading Co in Vanuatu. Entity resolved by name only.",
+          "confidence": 0.70,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Oceanic Trading Co (VU, Trading) with extremely limited data. Only 2 sources returned usable data.\n\nT1 Identity & Ownership (70/100): No LEI found (T1_NO_LEI: 15 points), no corporate registry data available for Vanuatu (T1_NO_REGISTRY: 25 points), beneficial ownership not disclosed (T1_NO_BO: 30 points). Entity resolution limited to name-only.\n\nT2 Sanctions & Watchlists (5/100): Clean screening from OpenSanctions. T2_CLEAR fired at 5 points within range.\n\nT3 Labour & Human Rights (30/100): No TIP tier data for Vanuatu. No ILAB matches for trading sector. Points assessed for data absence and inability to verify labor practices (T3_CLEAR at upper range).\n\nT4 Environment (15/100): Trading sector has low environmental base risk (T4_SECTOR_BASE: 10). Environmental permits unverifiable (T4_PERMITS: 5 partial).\n\nT5 Governance & Corruption (40/100): Vanuatu CPI not well-covered. Limited WGI data available. Points assessed for governance data gaps.\n\nT6 Country & Sector Context (35/100): Vanuatu is a small island developing state with limited governance infrastructure. Moderate contextual risk.\n\nT7 Disclosure & Transparency (60/100): Complete absence of public policies, statements, codes, and grievance mechanisms. T7_NO_POLICY (20), T7_NO_STATEMENT (15), T7_NO_GRIEVANCE (15), T7_NO_AUDIT (10) all fired.",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 70.0, \"T2\": 5.0, \"T3\": 30.0, \"T4\": 15.0, \"T5\": 40.0, \"T6\": 35.0, \"T7\": 60.0}, \"composite_score\": 38.0, \"traffic_light\": \"amber\", \"confidence_grade\": \"C\", \"confidence_reasoning\": \"Only 2 sources available (OpenSanctions, CPI). Most data points are unavailable for this jurisdiction. High uncertainty across all themes except sanctions screening.\", \"red_flags\": [], \"research_gaps\": [\"No LEI or corporate registry data available for Vanuatu\", \"Beneficial ownership information not discoverable\", \"No web presence beyond placeholder site\", \"No modern slavery statement registry coverage\", \"Environmental and sector certification status unknown\"], \"judgement_reasoning\": {}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_NO_REGISTRY\", \"points\": 25.0, \"evaluation\": \"deterministic\", \"description\": \"Entity not found in national registry\"}, {\"id\": \"T1_NO_BO\", \"points\": 30.0, \"evaluation\": \"deterministic\", \"description\": \"Beneficial owner(s) not disclosed\"}, {\"id\": \"T1_NO_LEI\", \"points\": 15.0, \"evaluation\": \"deterministic\", \"description\": \"Missing LEI where one is expected\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T7\": [{\"id\": \"T7_NO_POLICY\", \"points\": 20.0, \"evaluation\": \"judgemental\", \"description\": \"No public policy or supplier code\"}, {\"id\": \"T7_NO_STATEMENT\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"No modern slavery / due-diligence statement\"}, {\"id\": \"T7_NO_GRIEVANCE\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"No grievance mechanism evidence\"}, {\"id\": \"T7_NO_AUDIT\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"No audit / certification history\"}]}}",
+      "theme_scores": {"T1": 70.0, "T2": 5.0, "T3": 30.0, "T4": 15.0, "T5": 40.0, "T6": 35.0, "T7": 60.0}
+    },
+    "agents": {
+      "input_description": "Assess Oceanic Trading Co (VU, Trading) -- data-sparse unknown entity",
+      "actual_output": "Assessment complete (data-sparse, confidence C)",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Oceanic Trading Co\", \"country\": \"VU\"}", "result_preview": "No LEI found"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Oceanic Trading Co\", \"schema_\": \"LegalEntity\", \"country\": \"VU\"}", "result_preview": "No sanctions matches"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"VU\"}", "result_preview": "CPI data limited for Vanuatu"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Oceanic Trading Co Vanuatu\"}", "result_preview": "No relevant results found"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 38.0, Confidence: C"},
+        {"tool_name": "brightdata_search", "node_name": "gap_filler", "args": "{\"query\": \"Oceanic Trading Co corporate registry Vanuatu\"}", "result_preview": "No results found"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "gap_filler", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Oceanic Trading Co\", \"country\": \"VU\"}", "result_preview": "No LEI found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Oceanic Trading Co\"}", "result_preview": "No matches"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"VU\"}", "result_preview": "Limited data"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Oceanic Trading Co\"}", "result_preview": "No results"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 38.0"},
+      {"tool_name": "brightdata_search", "node_name": "gap_filler", "args": "{\"query\": \"Oceanic Trading Co\"}", "result_preview": "No results"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "gap_filler", "narrative"]
+  }
+}

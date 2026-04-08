@@ -1,0 +1,157 @@
+{
+  "scenario_id": "pep_flagged_entity",
+  "scenario_type": "pep_flagged",
+  "supplier_name": "Crescent Capital Partners",
+  "country_code": "AE",
+  "sector": "Finance",
+  "description": "PEP-flagged entity scenario for a UAE-based financial services firm. A beneficial owner is identified as a Politically Exposed Person, triggering the T1_PEP_HIT indicator and red flag #1. The entity itself is not sanctioned but the PEP association elevates identity and governance risk.",
+  "stages": {
+    "summarize": {
+      "input_url": "https://www.crescent-capital.example.ae/about",
+      "extraction_goal": "Extract corporate governance, ownership structure, PEP associations, and compliance documentation for a UAE financial firm",
+      "source_page_text": "Crescent Capital Partners is a Dubai-based investment and advisory firm specializing in cross-border trade finance, private equity, and structured lending solutions across the Middle East and North Africa region. The firm was established in 2010 and manages approximately USD 2.1 billion in assets.\n\nThe firm is registered with the Dubai Financial Services Authority (DFSA) under license number DFSA-CL-08842. Crescent Capital is structured as a limited liability company under DIFC regulations.\n\nThe managing partners include Faris Al-Rashidi (CEO), formerly a senior official in the Ministry of Finance, and Layla Hassan (CIO). The firm's beneficial ownership structure includes the Al-Rashidi Family Office (55%) and institutional investors (45%). Faris Al-Rashidi, identified as a PEP due to his former government role, maintains active involvement in firm operations.\n\nCrescent Capital publishes an annual ESG and governance report aligned with the Abu Dhabi Global Market (ADGM) sustainability framework. The firm has not undergone an independent third-party compliance audit. AML and KYC policies are stated as compliant with UAE Central Bank regulations and FATF recommendations.",
+      "summary_text": "Crescent Capital Partners is a Dubai-based investment firm managing USD 2.1 billion, registered with DFSA. Faris Al-Rashidi (CEO, former Ministry of Finance official) identified as a PEP with 55% beneficial ownership via Al-Rashidi Family Office. Publishes ESG report aligned with ADGM framework. AML/KYC policies reference UAE Central Bank and FATF. No independent compliance audit.",
+      "actual_output_json": "{\"url\": \"https://www.crescent-capital.example.ae/about\", \"summary\": \"Crescent Capital Partners is a Dubai-based investment firm managing USD 2.1 billion, registered with DFSA. Faris Al-Rashidi (CEO, former Ministry of Finance official) identified as a PEP with 55% beneficial ownership via Al-Rashidi Family Office. Publishes ESG report aligned with ADGM framework. AML/KYC policies reference UAE Central Bank and FATF. No independent compliance audit.\", \"links\": [{\"url\": \"https://www.crescent-capital.example.ae/esg-report-2024\", \"anchor_text\": \"ESG Report 2024\"}], \"source_domain\": \"crescent-capital.example.ae\", \"source_tier\": 4, \"source_tier_label\": \"Unverified web\", \"failed_sources\": []}",
+      "expected_summary": "Dubai financial firm, PEP owner (former government official), Al-Rashidi family 55%, DFSA registered, ESG reporting, no independent audit"
+    },
+    "narrative": {
+      "scoring_input": {
+        "theme_scores": {"T1": 35, "T2": 5, "T3": 10, "T4": 10, "T5": 35, "T6": 25, "T7": 25},
+        "composite_score": 22.0,
+        "traffic_light": "green",
+        "confidence_grade": "B",
+        "confidence_reasoning": "5 sources consulted. PEP identification confirmed via OpenSanctions. DFSA registration verified. UAE-specific compliance frameworks documented. Third-party audit gap noted.",
+        "red_flags": [
+          {"id": 1, "trigger": "Sanctions or watchlist hit (entity, owner, or director)", "themes": ["T1", "T2"], "evidence": "PEP hit on beneficial owner: Faris Al-Rashidi, former senior official in UAE Ministry of Finance, holds 55% via Al-Rashidi Family Office"}
+        ],
+        "research_gaps": ["No independent third-party compliance audit available"]
+      },
+      "actual_output": "# Supplier Risk Assessment: Crescent Capital Partners\n\n## Executive Summary\n\nCrescent Capital Partners presents a **lower-risk profile** (composite score: 22.0/100, GREEN) with one notable red flag: a beneficial owner identified as a Politically Exposed Person (PEP). The Dubai-based investment firm demonstrates regulatory compliance through DFSA registration and ESG reporting, but the PEP association of its majority owner requires enhanced due diligence.\n\n## Key Findings\n\n### Identity & Ownership (T1: 35/100)\nDFSA-registered firm with disclosed beneficial ownership. However, Faris Al-Rashidi (CEO, 55% via Al-Rashidi Family Office) is identified as a PEP due to his former role as a senior Ministry of Finance official. T1_PEP_HIT indicator fired (20 points). Red flag #1 triggered.\n\n### Sanctions & Watchlists (T2: 5/100)\nNo sanctions matches found for the entity or associated persons. The PEP designation is a separate risk category from sanctions. T2_CLEAR fired.\n\n### Labour & Human Rights (T3: 10/100)\nFinancial services sector carries minimal direct labor risk. UAE is TIP Tier 2 Watch List but the sector mitigates exposure. Low overall T3 risk.\n\n### Environment (T4: 10/100)\nFinance sector has low environmental impact base risk. No environmental incidents or concerns identified.\n\n### Governance & Corruption (T5: 35/100)\nUAE CPI score 68/100 is above median. However, PEP involvement elevates governance risk due to potential corruption, bribery, or conflict-of-interest exposure. WGI governance indicators are moderate for the region.\n\n### Country & Sector Context (T6: 25/100)\nUAE presents moderate contextual risk. CPI is reasonable but FATF monitoring and regional geopolitical factors contribute to the score.\n\n### Disclosure & Transparency (T7: 25/100)\nESG report published aligned with ADGM framework. AML/KYC policies documented. Gap: no independent compliance audit (T7_NO_AUDIT). Partial credit for regulatory compliance disclosures.\n\n## Red Flags\n\n1. **PEP hit on beneficial owner** -- Faris Al-Rashidi, former senior official in the UAE Ministry of Finance, holds 55% beneficial ownership. Enhanced due diligence required per PEP screening protocols.\n\n## Confidence & Limitations\n\n**Confidence Grade: B** -- Good data availability with DFSA registration and PEP confirmation. Assessment limited by lack of independent compliance audit documentation.\n\n## Recommendation\n\nEnhanced due diligence required specifically for PEP-related risks. Recommend source-of-wealth verification for Al-Rashidi, ongoing PEP monitoring, and request for independent compliance audit report.",
+      "supplier_name": "Crescent Capital Partners",
+      "country_code": "AE"
+    },
+    "scoring": {
+      "findings_input": [
+        {
+          "finding_id": "f-gleif-crescent-001",
+          "source_id": "gleif",
+          "source_url": "https://api.gleif.org/api/v1/lei-records",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_CLEAR"],
+          "category": "identity",
+          "summary": "DFSA-registered firm. Beneficial ownership disclosed: Al-Rashidi Family Office (55%) and institutional investors (45%).",
+          "confidence": 0.90,
+          "timestamp": "2025-12-15T10:00:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-opensanctions-crescent-pep-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T1"],
+          "indicator_ids": ["T1_PEP_HIT"],
+          "category": "pep_screening",
+          "summary": "PEP hit: Faris Al-Rashidi identified as former senior official in UAE Ministry of Finance. Beneficial owner (55%) and CEO of Crescent Capital Partners.",
+          "raw_data": {
+            "opensanctions_id": "opensanctions-pep-al-rashidi-001",
+            "name": "Faris Al-Rashidi",
+            "score": 0.92,
+            "datasets": ["pep"],
+            "topics": ["role.pep"],
+            "role": "beneficial_owner"
+          },
+          "confidence": 0.92,
+          "timestamp": "2025-12-15T10:01:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-opensanctions-crescent-entity-001",
+          "source_id": "opensanctions",
+          "source_url": "https://yente.example.com/match",
+          "source_tier": 1,
+          "source_type": "api",
+          "theme_tags": ["T2"],
+          "indicator_ids": ["T2_CLEAR"],
+          "category": "sanctions",
+          "summary": "No sanctions matches found for Crescent Capital Partners entity.",
+          "confidence": 0.95,
+          "timestamp": "2025-12-15T10:02:00Z",
+          "status": "negative"
+        },
+        {
+          "finding_id": "f-cpi-ae-001",
+          "source_id": "cpi",
+          "source_url": "https://www.transparency.org/cpi",
+          "source_tier": 1,
+          "source_type": "curated",
+          "theme_tags": ["T5", "T6"],
+          "indicator_ids": ["T5_CPI_INVERT", "T6_CPI"],
+          "category": "governance",
+          "summary": "UAE CPI score: 68/100. Above-median corruption environment for the region.",
+          "confidence": 0.99,
+          "timestamp": "2025-12-15T10:03:00Z",
+          "status": "confirmed"
+        },
+        {
+          "finding_id": "f-web-crescent-001",
+          "source_id": "web",
+          "source_url": "https://www.crescent-capital.example.ae/about",
+          "source_domain": "crescent-capital.example.ae",
+          "source_tier": 4,
+          "source_type": "web_scrape",
+          "theme_tags": ["T7"],
+          "indicator_ids": ["T7_NO_AUDIT"],
+          "category": "disclosure",
+          "summary": "ESG report published, AML/KYC policies documented. No independent compliance audit available. DFSA regulatory filings in order.",
+          "confidence": 0.75,
+          "timestamp": "2025-12-15T10:04:00Z",
+          "status": "confirmed"
+        }
+      ],
+      "rationale_text": "Scoring Crescent Capital Partners (AE, Finance) with PEP association as the primary risk factor.\n\nT1 Identity & Ownership (35/100): DFSA-registered with beneficial ownership disclosed. However, PEP hit on Faris Al-Rashidi (T1_PEP_HIT: 20 points). T1_CLEAR baseline (10 points) plus PEP addition. Red flag #1 triggered for PEP hit on owner.\n\nT2 Sanctions & Watchlists (5/100): No sanctions matches for entity or persons. T2_CLEAR at 5 points. PEP designation is handled under T1, not T2.\n\nT3 Labour & Human Rights (10/100): Financial services sector has minimal direct labor risk. UAE TIP Tier 2 Watch List contributes some points (T3_TIP: 10). Low overall risk.\n\nT4 Environment (10/100): Finance sector has low environmental base risk (T4_SECTOR_BASE: 10 for services/tech). No environmental incidents.\n\nT5 Governance & Corruption (35/100): UAE CPI 68 yields moderate inversion (T5_CPI_INVERT: 8 normalized). PEP involvement adds governance risk premium. WGI mixed for region. No specific corruption allegations.\n\nT6 Country & Sector Context (25/100): UAE presents moderate contextual risk. CPI contribution (T6_CPI: 7). FATF monitoring context adds regional risk. Low ITUC and no ILAB concerns for finance sector.\n\nT7 Disclosure & Transparency (25/100): ESG reporting present. AML/KYC documented. Gap: no independent audit (T7_NO_AUDIT: 10). No grievance mechanism evidence (T7_NO_GRIEVANCE: 15).",
+      "actual_output_json": "{\"theme_scores\": {\"T1\": 35.0, \"T2\": 5.0, \"T3\": 10.0, \"T4\": 10.0, \"T5\": 35.0, \"T6\": 25.0, \"T7\": 25.0}, \"composite_score\": 22.0, \"traffic_light\": \"green\", \"confidence_grade\": \"B\", \"confidence_reasoning\": \"5 sources consulted. PEP identification confirmed via OpenSanctions. DFSA registration verified. UAE-specific compliance frameworks documented. Third-party audit gap noted.\", \"red_flags\": [{\"id\": 1, \"trigger\": \"Sanctions or watchlist hit (entity, owner, or director)\", \"themes\": [\"T1\", \"T2\"], \"evidence\": \"PEP hit on beneficial owner: Faris Al-Rashidi, former senior official in UAE Ministry of Finance, holds 55% via Al-Rashidi Family Office\"}], \"research_gaps\": [\"No independent third-party compliance audit available\"], \"judgement_reasoning\": {}, \"indicators_fired\": {\"T1\": [{\"id\": \"T1_CLEAR\", \"points\": 10.0, \"evaluation\": \"deterministic\", \"description\": \"Baseline: registered, BO disclosed\"}, {\"id\": \"T1_PEP_HIT\", \"points\": 20.0, \"evaluation\": \"deterministic\", \"description\": \"PEP hit on owner/director (Faris Al-Rashidi)\"}], \"T2\": [{\"id\": \"T2_CLEAR\", \"points\": 5.0, \"evaluation\": \"deterministic\", \"description\": \"All lists clear\"}], \"T3\": [{\"id\": \"T3_TIP\", \"points\": 10.0, \"evaluation\": \"deterministic\", \"description\": \"TIP tier: Tier 2 Watch List\"}], \"T5\": [{\"id\": \"T5_CPI_INVERT\", \"points\": 8.0, \"evaluation\": \"deterministic\", \"description\": \"CPI inversion (100 - 68 = 32, normalized)\"}], \"T7\": [{\"id\": \"T7_NO_AUDIT\", \"points\": 10.0, \"evaluation\": \"judgemental\", \"description\": \"No audit / certification history\"}, {\"id\": \"T7_NO_GRIEVANCE\", \"points\": 15.0, \"evaluation\": \"judgemental\", \"description\": \"No grievance mechanism evidence\"}]}}",
+      "theme_scores": {"T1": 35.0, "T2": 5.0, "T3": 10.0, "T4": 10.0, "T5": 35.0, "T6": 25.0, "T7": 25.0}
+    },
+    "agents": {
+      "input_description": "Assess Crescent Capital Partners (AE, Finance) -- PEP-flagged entity scenario",
+      "actual_output": "Assessment complete",
+      "tools_called": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Crescent Capital Partners\", \"country\": \"AE\"}", "result_preview": "DFSA registration found"},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Crescent Capital Partners\", \"schema_\": \"LegalEntity\", \"country\": \"AE\", \"persons\": [{\"name\": \"Faris Al-Rashidi\", \"role\": \"beneficial_owner\"}]}", "result_preview": "PEP hit: Faris Al-Rashidi"},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"AE\"}", "result_preview": "CPI: 68"},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"AE\"}", "result_preview": "TIP: Tier 2 Watch List"},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Crescent Capital Partners Dubai controversy corruption\"}", "result_preview": "No adverse media results"},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.crescent-capital.example.ae/about\"}", "result_preview": "ESG report, AML/KYC policies"},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Composite: 22.0, Traffic: green"},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Report rendered"}
+      ],
+      "expected_tools": [
+        {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "", "result_preview": ""},
+        {"tool_name": "cpi_lookup", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "country_indices", "node_name": "identity", "args": "", "result_preview": ""},
+        {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "", "result_preview": ""},
+        {"tool_name": "summarize", "node_name": "disclosure", "args": "", "result_preview": ""},
+        {"tool_name": "score_all_themes", "node_name": "scoring", "args": "", "result_preview": ""},
+        {"tool_name": "save_report", "node_name": "narrative", "args": "", "result_preview": ""}
+      ]
+    }
+  },
+  "trajectory": {
+    "tool_calls": [
+      {"tool_name": "gleif_lookup", "node_name": "pre_compute", "args": "{\"name\": \"Crescent Capital Partners\", \"country\": \"AE\"}", "result_preview": "Found"},
+      {"tool_name": "screen_entity", "node_name": "pre_compute", "args": "{\"name\": \"Crescent Capital Partners\"}", "result_preview": "PEP hit"},
+      {"tool_name": "cpi_lookup", "node_name": "identity", "args": "{\"country_iso2\": \"AE\"}", "result_preview": "CPI: 68"},
+      {"tool_name": "country_indices", "node_name": "identity", "args": "{\"country_iso2\": \"AE\"}", "result_preview": "Indices loaded"},
+      {"tool_name": "brightdata_search", "node_name": "adverse_media", "args": "{\"query\": \"Crescent Capital Partners\"}", "result_preview": "No results"},
+      {"tool_name": "summarize", "node_name": "disclosure", "args": "{\"url\": \"https://www.crescent-capital.example.ae/about\"}", "result_preview": "Summarized"},
+      {"tool_name": "score_all_themes", "node_name": "scoring", "args": "{}", "result_preview": "Scored"},
+      {"tool_name": "save_report", "node_name": "narrative", "args": "{}", "result_preview": "Rendered"}
+    ],
+    "nodes_executed": ["pre_compute", "identity", "adverse_media", "disclosure", "scoring", "narrative"]
+  }
+}

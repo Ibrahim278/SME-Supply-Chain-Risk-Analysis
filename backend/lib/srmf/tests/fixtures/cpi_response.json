@@ -1,0 +1,62 @@
+[
+  {
+    "country": "Afghanistan",
+    "iso3": "AFG",
+    "region": "AP",
+    "year": 2012,
+    "score": 8,
+    "rank": 174,
+    "sources": 3,
+    "standardError": "3.30",
+    "lowerCi": 2,
+    "upperCi": 13
+  },
+  {
+    "country": "Afghanistan",
+    "iso3": "AFG",
+    "region": "AP",
+    "year": 2013,
+    "score": 8,
+    "rank": 175,
+    "sources": 3,
+    "standardError": "3.30",
+    "lowerCi": 3,
+    "upperCi": 13
+  },
+  {
+    "country": "Afghanistan",
+    "iso3": "AFG",
+    "region": "AP",
+    "year": 2014,
+    "score": 12,
+    "rank": 172,
+    "sources": 4,
+    "standardError": "1.29",
+    "lowerCi": 10,
+    "upperCi": 14
+  },
+  {
+    "country": "Afghanistan",
+    "iso3": "AFG",
+    "region": "AP",
+    "year": 2015,
+    "score": 11,
+    "rank": 166,
+    "sources": 4,
+    "standardError": "3.49",
+    "lowerCi": 5,
+    "upperCi": 17
+  },
+  {
+    "country": "Afghanistan",
+    "iso3": "AFG",
+    "region": "AP",
+    "year": 2016,
+    "score": 15,
+    "rank": 169,
+    "sources": 5,
+    "standardError": "1.74",
+    "lowerCi": 12,
+    "upperCi": 17
+  }
+]

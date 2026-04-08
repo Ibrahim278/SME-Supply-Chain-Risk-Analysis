@@ -1,0 +1,41 @@
+{
+  "source": "DOL ILAB List of Goods Produced by Child Labor or Forced Labor (2024)",
+  "url": "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods",
+  "goods": [
+    {
+      "country": "Afghanistan",
+      "good": "Bricks",
+      "child_labor": true,
+      "forced_labor": true,
+      "forced_child_labor": true
+    },
+    {
+      "country": "Afghanistan",
+      "good": "Carpets",
+      "child_labor": true,
+      "forced_labor": false,
+      "forced_child_labor": false
+    },
+    {
+      "country": "Bangladesh",
+      "good": "Garments",
+      "child_labor": true,
+      "forced_labor": true,
+      "forced_child_labor": false
+    },
+    {
+      "country": "Bangladesh",
+      "good": "Textiles",
+      "child_labor": true,
+      "forced_labor": false,
+      "forced_child_labor": false
+    },
+    {
+      "country": "Bangladesh",
+      "good": "Bidis (hand-rolled cigarettes)",
+      "child_labor": true,
+      "forced_labor": false,
+      "forced_child_labor": false
+    }
+  ]
+}

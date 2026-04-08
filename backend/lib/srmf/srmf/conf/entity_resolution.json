@@ -1,0 +1,53 @@
+{
+  "thresholds": {
+    "confirmed": 99,
+    "needs_review": 95,
+    "discard_below": 90
+  },
+  "disambiguation": {
+    "enabled": true,
+    "mode": "top_match_wins",
+    "score_margin": 5
+  },
+  "gleif_status_priority": ["ISSUED", "LAPSED", "RETIRED"],
+  "web_fallback": {
+    "trigger_fields": ["directors", "parent_name"],
+    "scrape_cap": 3
+  },
+  "orchestration_mode": "orchestrator",
+  "max_candidates_per_source": 5,
+  "resolution_depth_labels": {
+    "lei": "LEI verified via GLEIF",
+    "registry": "Registry match via OpenCorporates or country registry",
+    "web": "Web-sourced identity data",
+    "name_only": "Name match only, no authoritative verification"
+  },
+  "screening": {
+    "pep_thresholds": {
+      "confirmed": 99,
+      "needs_review": 95,
+      "discard_below": 90
+    },
+    "sanctions_dedup": "per_list",
+    "dataset_routing": {
+      "us_ofac_sdn": "T2_SANCTIONS",
+      "un_sc_sanctions": "T2_SANCTIONS",
+      "eu_fsf": "T2_SANCTIONS",
+      "gb_fcdo_sanctions": "T2_SANCTIONS",
+      "us_bis_denied": "T2_BIS",
+      "us_trade_csl": "T2_BIS",
+      "worldbank_debarred": "T2_MDB",
+      "us_sam_exclusions": "T2_MDB",
+      "interpol_red_notices": "T1_INTERPOL",
+      "us_dhs_uflpa": "T3_UFLPA",
+      "*_peps": "T1_PEP_HIT"
+    },
+    "xml_fuzzy_threshold": 85,
+    "xml_list_routing": {
+      "ofac": "T2_SANCTIONS",
+      "un": "T2_SANCTIONS",
+      "eu": "T2_SANCTIONS",
+      "uk": "T2_SANCTIONS"
+    }
+  }
+}
